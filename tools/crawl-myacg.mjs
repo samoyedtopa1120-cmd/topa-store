@@ -223,6 +223,8 @@ const stockOf = (spec, gid) => {
 };
 
 async function crawlProduct(gid) {
+  // 測試用：CRAWL_SIMULATE_FAIL=商品編號（逗號分隔）模擬抓取失敗
+  if ((process.env.CRAWL_SIMULATE_FAIL || '').split(',').includes(String(gid))) throw new Error('模擬抓取失敗');
   const html = await request(`/goods_detail.php?gid=${gid}`);
   const p = parseDetail(html, gid);
   let main = await specApi(gid, p.groupId);
@@ -275,35 +277,73 @@ async function main() {
   const seller = String(args.seller || (args.gid ? await findSellerByGid(args.gid) : '552667'));
   log('賣家', seller);
 
-  const list = (await listSellerGoods(seller)).slice(0, LIMIT);
+  // 測試用：CRAWL_SIMULATE_MISSING=商品編號（逗號分隔）模擬買動漫賣場找不到這些商品
+  const hide = (process.env.CRAWL_SIMULATE_MISSING || '').split(',').filter(Boolean);
+  const list = (await listSellerGoods(seller)).filter((i) => !hide.includes(String(i.gid))).slice(0, LIMIT);
   log(`共 ${list.length} 個商品，開始抓商品頁（約 ${Math.ceil(list.length * 3 * delayMs / 60000)} 分鐘）`);
+
+  // 上次的資料：單一商品抓失敗、或在買動漫上找不到時，沿用上次的內容，避免周邊從商店消失
+  let previous = null;
+  try { previous = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch {}
+  const prevByGid = new Map(((previous && previous.products) || []).map((p) => [String(p.gid), p]));
+  const configured = new Set();
+  try {
+    const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/store.json'), 'utf8'));
+    for (const c of cfg.collections || []) if (!c.hidden) configured.add(String(c.myacgGid));
+  } catch {}
+  const clean = (p) => { const { stale, missing, ...rest } = p; return rest; };
 
   const products = [];
   const errors = [];
+  let fresh = 0;
   for (const item of list) {
     try {
       const p = await crawlProduct(item.gid);
       const thumbnailLocal = await downloadImage(item.thumbnail).catch((err) => { log(err.message); return null; });
       products.push({ ...p, thumbnail: item.thumbnail || null, thumbnailLocal, sales: item.sales, listPrice: item.listPrice });
+      fresh++;
       log(`✓ ${item.gid} ${p.title}（${p.variants.length} 個規格）`);
     } catch (err) {
       errors.push({ gid: item.gid, error: err.message });
-      log(`✗ ${item.gid} ${err.message}`);
+      const prev = prevByGid.get(String(item.gid));
+      if (prev) {
+        products.push({ ...clean(prev), stale: true });
+        log(`✗ ${item.gid} 抓取失敗，沿用上次的資料：${err.message}`);
+      } else {
+        log(`✗ ${item.gid} ${err.message}`);
+      }
     }
   }
-  if (!products.length) throw new Error('一個商品都沒抓到，不更新輸出檔');
+  if (!fresh) throw new Error('一個商品都沒抓到（買動漫可能改版或連不上），不更新輸出檔');
+
+  // 商店有上架、但這次在買動漫賣場清單裡找不到的商品：保留上次的資料並提醒。
+  // 注意：同一個商品的規格售完時，買動漫可能改用另一個規格的編號代表整個商品，
+  // 所以任一規格編號或同一個商品群組（groupId）有出現，就不算找不到。
+  const listed = new Set();
+  const groups = new Set();
+  for (const p of products) {
+    listed.add(String(p.gid));
+    p.variants.forEach((v) => listed.add(String(v.gid)));
+    if (p.groupId && p.groupId !== '0') groups.add(String(p.groupId));
+  }
+  for (const gid of configured) {
+    const prev = prevByGid.get(gid);
+    if (listed.has(gid) || !prev) continue;
+    if (prev.groupId && prev.groupId !== '0' && groups.has(String(prev.groupId))) continue;
+    products.push({ ...clean(prevByGid.get(gid)), missing: true });
+    log(`⚠ 買動漫賣場找不到商品 ${gid}（${prevByGid.get(gid).title}），先沿用上次的資料。` +
+      '如果是你下架的，請在 site/store.json 把它設為 "hidden": true 或刪除');
+  }
 
   const data = {
     source: `${BASE}/seller_market.php?seller=${seller}`,
-    seller: { id: seller, name: products[0].seller.name },
+    seller: { id: seller, name: (products.find((p) => !p.stale && !p.missing) || products[0]).seller.name },
     count: products.length,
     products,
     errors
   };
 
-  // 內容沒變就不改寫（避免每日排程產生只有時間戳的 commit）
-  let previous = null;
-  try { previous = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch {}
+  // 內容沒變就不改寫（避免產生只有時間戳的 commit）
   const strip = (d) => d && JSON.stringify({ ...d, crawledAt: undefined });
   if (previous && strip(previous) === strip(data)) {
     log('內容沒有變動，不改寫', path.relative(ROOT, OUT));

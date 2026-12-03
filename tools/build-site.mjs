@@ -20,6 +20,11 @@ const SHIP_TYPES = ['超商', '宅配', '面交', '免運送'];
 const config = JSON.parse(fs.readFileSync(CONFIG, 'utf8'));
 const myacg = JSON.parse(fs.readFileSync(MYACG, 'utf8'));
 const byGid = new Map(myacg.products.map((p) => [String(p.gid), p]));
+// 用任一規格編號都能找到商品（規格售完時買動漫可能改用另一個規格編號代表整個商品）
+const findProduct = (gid) => {
+  const all = myacg.products.filter((p) => String(p.gid) === gid || p.variants.some((v) => String(v.gid) === gid));
+  return all.find((p) => !p.missing) || all[0];
+};
 const problems = [];
 const warn = (m) => console.error('[build] 注意：' + m);
 const fail = (m) => problems.push(m);
@@ -47,8 +52,10 @@ const legacy = [];
 
 for (const c of config.collections || []) {
   const gid = String(c.myacgGid || '');
-  const src = byGid.get(gid);
+  const src = findProduct(gid);
   if (!src) { warn(`買動漫資料裡找不到商品 ${gid}（可能已下架），略過`); continue; }
+  if (src.missing) warn(`商品 ${gid}（${src.title}）這次在買動漫找不到，沿用上次的資料`);
+  if (src.stale) warn(`商品 ${gid}（${src.title}）這次抓取失敗，沿用上次的資料`);
   const title = c.title || cleanTitle(src.title);
   const vcfg = c.variants || {};
   const products = [];
