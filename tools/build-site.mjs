@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { optimizedPath } from './optimize-images.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CONFIG = path.join(ROOT, 'site/store.json');
@@ -91,9 +92,11 @@ for (const c of config.collections || []) {
     priceMax: Math.max(...prices),
     products
   };
-  col.image = col.images[0] || '';
   // 周邊按鈕上圓形縮圖用的圖（不填就用圖庫第一張）
-  col.thumbnail = c.thumbnail || col.image;
+  col.thumbnail = optimized(c.thumbnail || col.images[0] || '', 't160');
+  // 網頁上改用壓縮版（tools/optimize-images.mjs 產生；沒有壓縮版就用原圖）
+  col.images = col.images.map((img) => optimized(img, 'w1200'));
+  col.image = col.images[0] || '';
   collections.push(col);
 
   if (c.legacyCampaign) {
@@ -172,5 +175,12 @@ for (const [file, content] of [[OUT_JS, js], [OUT_CATALOG, JSON.stringify(catalo
   console.error('[build] 已更新', path.relative(ROOT, file));
 }
 console.error(`[build] ${collections.length} 個周邊、${skus.size} 個商品${changed ? '' : '，內容沒有變動'}`);
+
+/** 有壓縮版就用壓縮版（只處理網站內的相對路徑）。 */
+function optimized(rel, kind) {
+  if (!rel || /^https?:/.test(rel)) return rel;
+  const opt = optimizedPath(rel, kind);
+  return fs.existsSync(path.join(ROOT, 'docs', opt)) ? opt : rel;
+}
 
 function args(flag) { return process.argv.includes(flag); }

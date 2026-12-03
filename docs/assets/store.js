@@ -51,6 +51,19 @@
     if (st === 'soldout') return ['已售完', ''];
     return ['通販中', c.deadline ? fmtTime(c.deadline) + ' 截止' : ''];
   }
+  // ---------- 圖片預先載入 ----------
+  const preloaded = new Set();
+  function preload(c, all) {
+    const imgs = (c.images && c.images.length ? c.images : [c.image]).filter(Boolean);
+    (all ? imgs : imgs.slice(0, 1)).forEach((src) => {
+      if (preloaded.has(src)) return;
+      preloaded.add(src);
+      const im = new Image();
+      im.decoding = 'async';
+      im.src = imgSrc(src);
+    });
+  }
+
   function renderCollections() {
     const box = $('collections');
     box.innerHTML = '';
@@ -62,7 +75,7 @@
       b.type = 'button';
       b.className = 'col-card is-' + st + (n ? ' picked' : '');
       b.innerHTML =
-        '<span class="col-img">' + (c.thumbnail || c.image ? '<img alt="" loading="lazy">' : '') + '</span>' +
+        '<span class="col-img">' + (c.thumbnail || c.image ? '<img alt="" decoding="async">' : '') + '</span>' +
         '<span class="col-body"><strong></strong><span class="col-meta"><span class="tag"></span><span class="col-price"></span><span class="col-when"></span></span></span>' +
         '<span class="col-go"></span>';
       if (c.thumbnail || c.image) b.querySelector('img').src = imgSrc(c.thumbnail || c.image);
@@ -73,6 +86,9 @@
       b.querySelector('.col-go').textContent = n ? `已選 ${n}` : '選購';
       b.setAttribute('aria-label', `${c.title}，${tag}${n ? `，已選 ${n} 件` : ''}`);
       b.addEventListener('click', (e) => { burst(e.clientX, e.clientY, 8); openSheet(c); });
+      // 滑鼠移上去 / 手指按下時就先載入這個周邊的所有圖，點開時圖片已經在快取裡
+      b.addEventListener('pointerenter', () => preload(c, true), { once: true });
+      b.addEventListener('pointerdown', () => preload(c, true), { once: true });
       box.appendChild(b);
     });
   }
@@ -131,7 +147,8 @@
       const img = document.createElement('img');
       img.src = imgSrc(src);
       img.alt = `${c.imageAlt || c.title}（${i + 1}/${imgs.length}）`;
-      img.loading = i ? 'lazy' : 'eager';
+      img.loading = 'eager';
+      if (!i) img.fetchPriority = 'high';
       img.draggable = false; // 避免拖曳時拖出圖片
       slide.appendChild(img);
       track.appendChild(slide);
@@ -408,6 +425,10 @@
     return count;
   }
   refresh();
+
+  // 頁面閒下來後，先載入每個周邊圖庫的第一張（壓縮版每張約 100～200KB）
+  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1200));
+  idle(() => collections.forEach((c) => preload(c, false)));
 
   // 頁面打開就先喚醒 Apps Script，避免送單時冷啟動要等十幾秒
   if (S.gasUrl) fetch(S.gasUrl, { mode: 'no-cors' }).catch(() => {});

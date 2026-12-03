@@ -3,7 +3,7 @@
 #   npm run sync
 #
 # 買動漫只開放台灣一般網路連線（GitHub、Google 的機器都會被擋），所以要在自己的電腦上執行。
-# 只會 commit 商品資料與圖片（docs/data、docs/assets/myacg），不會動到你其他還沒 commit 的修改。
+# 只會 commit 商品資料與圖片（docs/data、docs/assets/myacg、docs/assets/opt），不會動到你其他還沒 commit 的修改。
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -24,6 +24,9 @@ if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then
 fi
 [ "$code" -eq 2 ] && echo "注意：有部分商品抓取失敗，其餘商品照常更新。"
 
+step "壓縮圖片"
+node tools/optimize-images.mjs
+
 step "產生網站資料"
 node tools/build-site.mjs
 
@@ -31,13 +34,13 @@ step "測試"
 if npm test --silent > /dev/null 2>&1; then echo "測試通過"; else echo "測試失敗，網站沒有更新："; npm test; exit 1; fi
 
 step "推送到 GitHub"
-git add docs/data docs/assets/myacg
-if git diff --cached --quiet -- docs/data docs/assets/myacg; then
+git add docs/data docs/assets/myacg docs/assets/opt
+if git diff --cached --quiet -- docs/data docs/assets/myacg docs/assets/opt; then
   echo "買動漫沒有變動，不需要推送。"
   exit 0
 fi
-git diff --cached --stat -- docs/data docs/assets/myacg | tail -1
+git diff --cached --stat -- docs/data docs/assets/myacg docs/assets/opt | tail -1
 git -c user.name="samoyedtopa1120-cmd" -c user.email="293879392+samoyedtopa1120-cmd@users.noreply.github.com" \
-  commit -q -m "同步買動漫商品 $(date '+%Y-%m-%d %H:%M')" -- docs/data docs/assets/myacg
+  commit -q -m "同步買動漫商品 $(date '+%Y-%m-%d %H:%M')" -- docs/data docs/assets/myacg docs/assets/opt
 "${GIT[@]}" push -q origin HEAD:main
 echo "已推送：$(git log -1 --format='%h %s')，約 1 分鐘後網站更新。"

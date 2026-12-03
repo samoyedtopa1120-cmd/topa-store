@@ -39,9 +39,9 @@ window.STORE = {
       "title": "多帕 2026 生日周邊",
       "summary": "厚壓克力磚、大滑鼠墊、親簽明信片",
       "images": [
-        "2026Birthday/img/key-visual.jpg"
+        "assets/opt/2026Birthday__img__key-visual.w1200.jpg"
       ],
-      "image": "2026Birthday/img/key-visual.jpg",
+      "image": "assets/opt/2026Birthday__img__key-visual.w1200.jpg",
       "imageAlt": "多帕 2026 生日周邊",
       "description": "本次販售商品：\n1.雙層印刷厚壓克力磚（15*10*2cm）\n2.大滑鼠墊（700*400*4mm）\n3.親簽明信片\n\n商品圖面：本次生日主視覺（本表單原圖&直播封面）\n\n大套組之生日快樂之我全都要（厚壓克力磚+親簽明信片+大滑鼠墊）（NT1120）\n防身武器好安心（厚壓克力磚）（NT650）\n滑鼠也滑狗（大滑鼠墊）（NT520）",
       "opens": "",
@@ -84,16 +84,16 @@ window.STORE = {
           "maxQty": 0
         }
       ],
-      "thumbnail": "2026Birthday/img/key-visual.jpg"
+      "thumbnail": "assets/opt/2026Birthday__img__key-visual.t160.jpg"
     },
     {
       "id": "g7763595",
       "title": "二周年：食虫植物贊助",
       "summary": "食虫植物 cover 贊助回饋周邊",
       "images": [
-        "assets/myacg/7763595_1_202611120033306.jpg"
+        "assets/opt/assets__myacg__7763595_1_202611120033306.w1200.jpg"
       ],
-      "image": "assets/myacg/7763595_1_202611120033306.jpg",
+      "image": "assets/opt/assets__myacg__7763595_1_202611120033306.w1200.jpg",
       "imageAlt": "二周年：食虫植物贊助",
       "description": "【食虫植物cover贊助】植物認養活動！\n二週年發佈的新歌，食虫植物的贊助回饋周邊！\n非常謝謝購買者的贊助！\n詳細規則於表單中！\n\n下單後請填寫表單：https://forms.gle/uzcsUSGCkcg5gVaA6\n\np.s.印刷客製化明信片預購至11/11，若11/11後，則文字採用手寫！",
       "opens": "",
@@ -125,16 +125,16 @@ window.STORE = {
           "maxQty": 0
         }
       ],
-      "thumbnail": "assets/myacg/7763595_1_202611120033306.jpg"
+      "thumbnail": "assets/opt/assets__myacg__7763595_1_202611120033306.t160.jpg"
     },
     {
       "id": "g6965939",
       "title": "《多魚的我們》原創曲應援",
       "summary": "多魚組合原創曲應援周邊",
       "images": [
-        "assets/myacg/_1_202603252256408.jpg"
+        "assets/opt/assets__myacg___1_202603252256408.w1200.jpg"
       ],
-      "image": "assets/myacg/_1_202603252256408.jpg",
+      "image": "assets/opt/assets__myacg___1_202603252256408.w1200.jpg",
       "imageAlt": "《多魚的我們》原創曲應援",
       "description": "小小打CALL：1.雙人親簽名明信片*1 2.透明背卡貼紙（A6） 3.串串吊飾（多魚）（36.23*19.39mm&30.44*18.27mm）\n\n大大的LOVE：1.超厚壓克力磚（10*15*2cm）2.ASMR 3.雙人親簽名明信片*1 4.透明背卡貼紙（A6） 5.串串吊飾（多魚）（36.23*19.39mm&30.44*18.27mm） 6.資訊欄贊助掛名（請於訂單備註的地方備註希望被寫在歌曲資訊欄之名稱）\n\n特別的LOVE：1.多魚手寫感謝明信片*2（多魷分開各寫一張） 2.超厚壓克力磚（10*15*2cm） 3.ASMR 4.雙人親簽名明信片*1 5.透明背卡貼紙（A6） 6.串串吊飾（多魚）（36.23*19.39mm&30.44*18.27mm） 7.資訊欄贊助掛名（請於訂單備註的地方備註希望被寫在歌曲資訊欄之名稱）\n\np.s.特別的LOVE套組，還會有神秘的小驚喜喔",
       "opens": "",
@@ -177,16 +177,16 @@ window.STORE = {
           "maxQty": 0
         }
       ],
-      "thumbnail": "img/duoyu-thumb.jpg"
+      "thumbnail": "assets/opt/img__duoyu-thumb.t160.jpg"
     },
     {
       "id": "g6805893",
       "title": "FF46 周邊場後通販",
       "summary": "新刊、資料夾、立牌、紅包袋",
       "images": [
-        "assets/myacg/_1_202602061257127.jpg"
+        "assets/opt/assets__myacg___1_202602061257127.w1200.jpg"
       ],
-      "image": "assets/myacg/_1_202602061257127.jpg",
+      "image": "assets/opt/assets__myacg___1_202602061257127.w1200.jpg",
       "imageAlt": "FF46 周邊場後通販",
       "description": "",
       "opens": "",
@@ -284,7 +284,7 @@ window.STORE = {
           "maxQty": 0
         }
       ],
-      "thumbnail": "assets/myacg/_1_202602061257127.jpg"
+      "thumbnail": "assets/opt/assets__myacg___1_202602061257127.t160.jpg"
     },
     {
       "id": "g6436630",
@@ -349,7 +349,7 @@ window.STORE = {
           "maxQty": 0
         }
       ],
-      "thumbnail": "assets/myacg/_1_202510241909451.jpg"
+      "thumbnail": "assets/opt/assets__myacg___1_202510241909451.t160.jpg"
     },
     {
       "id": "g5979743",
@@ -448,7 +448,7 @@ window.STORE = {
           "maxQty": 0
         }
       ],
-      "thumbnail": "assets/myacg/_1_202506181912242.jpg"
+      "thumbnail": "assets/opt/assets__myacg___1_202506181912242.t160.jpg"
     },
     {
       "id": "g5903455",
@@ -479,7 +479,7 @@ window.STORE = {
           "maxQty": 0
         }
       ],
-      "thumbnail": "assets/myacg/5903455_1_202505282131184.jpg"
+      "thumbnail": "assets/opt/assets__myacg__5903455_1_202505282131184.t160.jpg"
     }
   ]
 };

@@ -276,6 +276,7 @@ npm run sync
 - **為什麼要在自己電腦跑**：買動漫只開放台灣一般網路連線，GitHub、Google 的機器都會被擋，所以沒辦法用 GitHub Actions 自動同步。
 - **只會推送商品資料與圖片**（`docs/data`、`docs/assets/myacg`），你其他還沒 commit 的修改不會被一起送出。
 - 第一次在新電腦使用，要先 `gh auth login` 登入 GitHub，並安裝 Node.js。
+- 同步時會順便產生壓縮版圖片（`docs/assets/opt/`，使用 macOS 內建的 sips）：圖庫用長邊 1200px、按鈕縮圖用 160px，原圖保留不動。
 
 ### 在電腦上操作
 
@@ -329,6 +330,7 @@ docs/                        GitHub Pages 網站根目錄（Settings → Pages �
   data/store.js              商店頁資料（自動產生）
   data/catalog.json          後端計價用的商品目錄（自動產生）
   assets/myacg/              買動漫商品圖（爬蟲下載）
+  assets/opt/                壓縮版圖片（tools/optimize-images.mjs 產生，網頁實際使用的版本）
   2026Birthday/              舊的生日預購頁（保留舊網址與訂單查詢連結）
 gas/                         Apps Script 原始碼（Config / Campaign / Code / Ecpay / Sheet / Setup）
 tools/
