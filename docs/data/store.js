@@ -307,12 +307,12 @@ window.STORE = {
         {
           "sku": "G6436630",
           "gid": "6436630",
-          "name": "大套組",
+          "name": "大套組售完",
           "desc": "",
           "price": 1500,
           "badge": "",
-          "image": "assets/myacg/v035_v6431392v21_NqedN_20251129154502.jpg",
-          "soldOut": false,
+          "image": "assets/myacg/v035_v6431392v89_NqedN_20261124210502.jpg",
+          "soldOut": true,
           "maxQty": 0
         },
         {
@@ -322,7 +322,7 @@ window.STORE = {
           "desc": "",
           "price": 520,
           "badge": "",
-          "image": "assets/myacg/v035_v6431392v21_NqedN_20251129154502.jpg",
+          "image": "assets/myacg/v035_v6431392v89_NqedN_20261124210502.jpg",
           "soldOut": false,
           "maxQty": 0
         },
@@ -333,7 +333,7 @@ window.STORE = {
           "desc": "",
           "price": 200,
           "badge": "",
-          "image": "assets/myacg/v035_v6431392v21_NqedN_20251129154502.jpg",
+          "image": "assets/myacg/v035_v6431392v89_NqedN_20261124210502.jpg",
           "soldOut": false,
           "maxQty": 0
         },
@@ -344,7 +344,7 @@ window.STORE = {
           "desc": "",
           "price": 520,
           "badge": "",
-          "image": "assets/myacg/v035_v6431392v21_NqedN_20251129154502.jpg",
+          "image": "assets/myacg/v035_v6431392v89_NqedN_20261124210502.jpg",
           "soldOut": true,
           "maxQty": 0
         }

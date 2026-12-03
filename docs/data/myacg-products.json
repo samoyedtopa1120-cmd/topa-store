@@ -1,5 +1,5 @@
 {
-  "crawledAt": "2026-11-22T16:31:32.938Z",
+  "crawledAt": "2026-12-03T10:58:29.668Z",
   "source": "https://www.myacg.com.tw/seller_market.php?seller=552667",
   "seller": {
     "id": "552667",
@@ -300,8 +300,8 @@
       "listPrice": "100~1000"
     },
     {
-      "gid": "6436630",
-      "url": "https://www.myacg.com.tw/goods_detail.php?gid=6436630",
+      "gid": "6436631",
+      "url": "https://www.myacg.com.tw/goods_detail.php?gid=6436631",
       "title": "【多帕】2025一周年紀念週邊",
       "groupId": "287690",
       "seller": {
@@ -310,7 +310,7 @@
       },
       "category": "玩具 > PVC人偶 > 女性人偶 > 其他",
       "listedAt": "2025-10-24 19:09:45",
-      "lastEditedAt": "2025-11-29 15:43",
+      "lastEditedAt": "2026-11-24 21:03",
       "publishAmount": 10,
       "buyRule": "使用超商取貨付款 : 超商未取貨 ≤ 3 次",
       "pickup": [
@@ -329,41 +329,41 @@
       "variants": [
         {
           "gid": "6436630",
-          "name": "大套組",
+          "name": "大套組售完",
           "price": 1500,
-          "stock": 1,
-          "image": "https://cdn.myacg.com.tw/goods_images/v035_v6431392v21_NqedN_20251129154502.jpg",
-          "imageLocal": "assets/myacg/v035_v6431392v21_NqedN_20251129154502.jpg"
+          "stock": 0,
+          "image": "https://cdn.myacg.com.tw/goods_images/v035_v6431392v89_NqedN_20261124210502.jpg",
+          "imageLocal": "assets/myacg/v035_v6431392v89_NqedN_20261124210502.jpg"
         },
         {
           "gid": "6436631",
           "name": "小套組",
           "price": 520,
-          "stock": 7,
-          "image": "https://cdn.myacg.com.tw/goods_images/v035_v6431392v21_NqedN_20251129154502.jpg",
-          "imageLocal": "assets/myacg/v035_v6431392v21_NqedN_20251129154502.jpg"
+          "stock": 1,
+          "image": "https://cdn.myacg.com.tw/goods_images/v035_v6431392v89_NqedN_20261124210502.jpg",
+          "imageLocal": "assets/myacg/v035_v6431392v89_NqedN_20261124210502.jpg"
         },
         {
           "gid": "6436633",
           "name": "單購杯墊",
           "price": 200,
-          "stock": 14,
-          "image": "https://cdn.myacg.com.tw/goods_images/v035_v6431392v21_NqedN_20251129154502.jpg",
-          "imageLocal": "assets/myacg/v035_v6431392v21_NqedN_20251129154502.jpg"
+          "stock": 10,
+          "image": "https://cdn.myacg.com.tw/goods_images/v035_v6431392v89_NqedN_20261124210502.jpg",
+          "imageLocal": "assets/myacg/v035_v6431392v89_NqedN_20261124210502.jpg"
         },
         {
           "gid": "6439845",
           "name": "滑鼠墊售完",
           "price": 520,
           "stock": 0,
-          "image": "https://cdn.myacg.com.tw/goods_images/v035_v6431392v21_NqedN_20251129154502.jpg",
-          "imageLocal": "assets/myacg/v035_v6431392v21_NqedN_20251129154502.jpg"
+          "image": "https://cdn.myacg.com.tw/goods_images/v035_v6431392v89_NqedN_20261124210502.jpg",
+          "imageLocal": "assets/myacg/v035_v6431392v89_NqedN_20261124210502.jpg"
         }
       ],
       "priceMin": 200,
       "priceMax": 1500,
       "priceRange": "200~1500",
-      "totalStock": 22,
+      "totalStock": 11,
       "soldOut": false,
       "imagesLocal": [
         "assets/myacg/_1_202510241909451.jpg",
@@ -371,8 +371,8 @@
         "assets/myacg/_3_202510241909456.jpg"
       ],
       "imageLocal": "assets/myacg/_1_202510241909451.jpg",
-      "thumbnail": "https://cdn.myacg.com.tw/goods_images/v035_v6428177v11_NqedN_20251129154502.jpg",
-      "thumbnailLocal": "assets/myacg/v035_v6428177v11_NqedN_20251129154502.jpg",
+      "thumbnail": "https://cdn.myacg.com.tw/goods_images/v035_v6428178v58_NqedN_20261124210502.jpg",
+      "thumbnailLocal": "assets/myacg/v035_v6428178v58_NqedN_20261124210502.jpg",
       "sales": 29,
       "listPrice": "200~1500"
     },
