@@ -102,6 +102,7 @@ for (const c of config.collections || []) {
     description: c.description != null ? c.description : src.description || '',
     descriptionOpen: !!c.descriptionOpen,
     statusLabel: c.statusLabel || '',
+    highlight: !!c.highlight,
     opens: c.opens || '',
     deadline: c.deadline || '',
     hidden: !!c.hidden,

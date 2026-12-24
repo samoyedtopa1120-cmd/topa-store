@@ -77,6 +77,20 @@ body.store::before { display: none; }
 .col-card.is-closed .col-go, .col-card.is-soldout .col-go { background: #eaf0f4; color: #6f8796; }
 .col-card.picked .col-go { background: var(--accent); color: #fff; }
 
+/* 醒目的周邊（store.json 的 highlight: true）：黃色標籤、黃框與呼吸光暈；售完 / 截止後自動恢復一般樣式 */
+.col-card.is-hot, .sheet-inner.is-hot { --tint: #ffd23f; --accent-c: #5c4300; }
+.col-card.is-hot { border-color: #ffc928; animation: hot-glow 2.2s ease-in-out infinite; }
+.col-card.is-hot:not(.picked) { background: linear-gradient(120deg, #fff3c4, #fffdf3 70%); }
+.col-card.is-hot:hover { border-color: #f0b400; }
+.col-card.is-hot .tag, .sheet-inner.is-hot .tag { font-size: .82rem; padding: 2px 11px; }
+.col-card.is-hot:not(.picked) .col-go { background: var(--accent); color: #fff; }
+.col-card.is-hot .col-when { color: #c2410c; font-weight: 800; }
+@keyframes hot-glow {
+  0%, 100% { box-shadow: 0 4px 16px #235c8514, 0 0 0 0 #ffc92800; }
+  50% { box-shadow: 0 6px 20px #ffc92866, 0 0 0 5px #ffc92838; }
+}
+@media (prefers-reduced-motion: reduce) { .col-card.is-hot { animation: none; box-shadow: 0 0 0 4px #ffc92838; } }
+
 /* ---------- 已選商品 ---------- */
 .cart-box { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
 .cart-title { margin: 0 0 6px; font-weight: 800; }

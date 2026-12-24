@@ -80,7 +80,7 @@
       const [tag, when] = stateLabel(c);
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'col-card is-' + st + (n ? ' picked' : '');
+      b.className = 'col-card is-' + st + (n ? ' picked' : '') + (c.highlight && st === 'open' ? ' is-hot' : '');
       b.innerHTML =
         '<span class="col-img">' + (c.thumbnail || c.image ? '<img alt="" decoding="async">' : '') + '</span>' +
         '<span class="col-body"><strong></strong><span class="col-meta"><span class="tag"></span><span class="col-price"></span><span class="col-when"></span></span></span>' +
@@ -129,7 +129,7 @@
     renderGallery(c);
     $('sheet-scroll').scrollTop = 0;
     $('sheet-tag').textContent = tag;
-    sheet.querySelector('.sheet-inner').className = 'sheet-inner is-' + st;
+    sheet.querySelector('.sheet-inner').className = 'sheet-inner is-' + st + (c.highlight && st === 'open' ? ' is-hot' : '');
     $('sheet-when').textContent = when;
     $('sheet-title').textContent = c.title;
     $('sheet-summary').textContent = c.summary || '';
