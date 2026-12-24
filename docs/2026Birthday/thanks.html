@@ -122,7 +122,7 @@
       $('d-status').textContent = o.status;
       $('d-created').textContent = o.createdAt;
       $('d-items').textContent = o.items;
-      $('d-amount').textContent = `${T.formatNT(o.amount)}（含運費 ${T.formatNT(o.shippingFee)}）`;
+      $('d-amount').textContent = `${T.formatNT(o.amount)}（含運費 ${T.formatNT(o.shippingFee)}${o.donation ? '、抖內 ' + T.formatNT(o.donation) : ''}）`;
       $('d-pickup').textContent = o.pickup;
       $('d-paytype').textContent = o.paymentType || '—';
       $('payinfo').hidden = !(kind === 'pending' && o.paymentInfo);

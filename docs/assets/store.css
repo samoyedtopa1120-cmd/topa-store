@@ -87,6 +87,13 @@ body.store::before { display: none; }
 .cart .c-amt { font-weight: 800; color: var(--accent-deep); white-space: nowrap; }
 .cart button { border: 0; background: none; color: var(--ink-soft); font-size: 13px; cursor: pointer; padding: 4px; text-decoration: underline; }
 
+/* ---------- 抖內金額 ---------- */
+/* 底部明細多了抖內會變長，手機上換行顯示，不要截斷金額 */
+.store .checkout .sum .break { white-space: normal; }
+.money-input { position: relative; }
+.money-input span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-weight: 700; color: var(--ink-soft); pointer-events: none; }
+.money-input input { padding-left: 54px; font-weight: 700; }
+
 /* ---------- 規格視窗 ---------- */
 .sheet { width: min(560px, 100%); max-height: min(88vh, 900px); padding: 0; border: 0; border-radius: 26px; background: #fff; color: var(--ink); box-shadow: 0 24px 60px #235c8533; }
 .sheet::backdrop { background: #1d3a5266; backdrop-filter: blur(2px); }

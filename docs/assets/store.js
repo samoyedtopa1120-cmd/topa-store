@@ -408,6 +408,24 @@
     const num = s.querySelector('h2 .num');
     if (num && !s.hidden) num.textContent = String(++n).padStart(2, '0');
   });
+  // 自由抖內：只留數字（全形數字轉半形），沒填就是 0
+  const donation = () => Number($('donation').value) || 0;
+  $('donation').addEventListener('input', (e) => {
+    if (e.isComposing) return;
+    cleanDonation();
+  });
+  $('donation').addEventListener('compositionend', cleanDonation);
+  function cleanDonation() {
+    const el = $('donation');
+    const v = el.value.replace(/[０-９]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xFEE0)).replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+    if (v !== el.value) el.value = v;
+    refresh();
+  }
+  // 按鍵盤的「完成 / Enter」只收起鍵盤，不要直接送出訂單
+  $('donation').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); }
+  });
+
   function refresh() {
     renderCollections();
     renderCart();
@@ -418,9 +436,9 @@
       count += qty[sku];
     });
     const fee = shippingFee(subtotal);
-    $('total').textContent = money(count ? subtotal + fee : 0);
+    $('total').textContent = money(count ? subtotal + fee + donation() : 0);
     $('breakdown').textContent = count
-      ? `${count} 件商品 ${money(subtotal)} ＋ ${fee ? '運費 ' + money(fee) : '免運'}`
+      ? `${count} 件商品 ${money(subtotal)} ＋ ${fee ? '運費 ' + money(fee) : '免運'}${donation() ? ' ＋ 抖內 ' + money(donation()) : ''}`
       : '尚未選擇商品';
     return count;
   }
@@ -500,6 +518,7 @@
         buyer: { nickname: $('nickname').value.trim(), name: shown('name'), phone: shown('phone'), email: $('email').value.trim() },
         shipping: { method: method.name, storeName: shown('storeName'), storeId: shown('storeId'), address: shown('address') },
         items: Object.keys(qty).filter((sku) => qty[sku] > 0 && bySku[sku]).map((sku) => ({ sku, qty: qty[sku] })),
+        donation: donation(),
         extra: questions.map((q, i) => ({ q: q.label, a: answer(i) })),
         note: $('note') ? $('note').value.trim() : '',
         agree: true,

@@ -135,7 +135,10 @@ function createOrder_(data) {
   });
   if (!totalQty) throw userError_('INVALID', '請至少選擇一項商品');
   var shippingFee = c.freeShippingOver && subtotal >= c.freeShippingOver ? 0 : method.fee;
-  var total = subtotal + shippingFee;
+  // 自由抖內（選填）：不算進商品小計，所以不影響滿額免運
+  var donation = data.donation == null || data.donation === '' ? 0 : Number(data.donation);
+  if (!(donation >= 0 && Math.floor(donation) === donation && donation <= 1e6)) throw userError_('INVALID', '抖內金額請填整數');
+  var total = subtotal + shippingFee + donation;
   if (c.paymentMode === 'aio' && total < 1) throw userError_('INVALID', '訂單金額不正確');
 
   var extra = extraAnswers_(data.extra);
@@ -170,6 +173,7 @@ function createOrder_(data) {
       '總件數': totalQty,
       '商品小計': subtotal,
       '運費': shippingFee,
+      '抖內金額': donation || '',
       '總金額': total,
       '買家備註': asText_(note),
       '自訂欄位': asText_(extra),
@@ -195,7 +199,8 @@ function createOrder_(data) {
   var webAppUrl = webAppUrl_();
   var cfg = ecpayConfig_();
   var itemName = lines.map(function (l) { return l.name + ' NT$' + l.price + ' x ' + l.qty; })
-    .concat(shippingFee ? ['運費 NT$' + shippingFee + ' x 1'] : []).join('#');
+    .concat(shippingFee ? ['運費 NT$' + shippingFee + ' x 1'] : [])
+    .concat(donation ? ['抖內 NT$' + donation + ' x 1'] : []).join('#');
 
   var params = ecpayBuildAioParams_({
     orderNo: orderNo,
@@ -441,6 +446,7 @@ function orderStatus_(campaignId, orderNo, token) {
     items: String(o['品項明細']),
     subtotal: Number(o['商品小計']),
     shippingFee: Number(o['運費']),
+    donation: Number(o['抖內金額']) || 0,
     amount: Number(o['總金額']),
     pickup: String(o['取貨方式']) + (store ? '｜' + store : ''),
     paymentMode: c.paymentMode,

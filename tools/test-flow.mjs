@@ -42,7 +42,7 @@ const setCell = (no, col, v) => ctx.updateObject_(orderSheet(), ctx.findRow_(ord
 const status = (no, t, id = 'store') => get({ action: 'orderStatus', campaign: id, o: no, t });
 
 // 0. 第一次請求自動建立工作表；試算表只剩訂單與通知紀錄
-assert.equal(get({}).schema, '3');
+assert.equal(get({}).schema, '4');
 assert.deepEqual([...sheets.keys()].sort(), ['綠界通知紀錄', '訂單']);
 console.log('✓ schema auto-created (orders + log only)');
 
@@ -92,6 +92,19 @@ assert.equal(mix.amount, 520 + 600 + 200 + 60); // 三個周邊、運費一次
 assert.match(row(mix.orderNo)['品項明細'], /【薩摩耶大量發生中】壓克力吊飾 A款 x3/);
 assert.equal(createOrder({ ...base, items: [{ sku: 'ACRYLIC', qty: 500 }] }).ok, true);
 console.log('✓ createOrder across collections, one shipping fee', r1.orderNo);
+
+// 2b. 自由抖內：計入總額、寫入訂單、綠界明細與查詢都看得到；付款金額要含抖內才算數
+const dn = createOrder({ ...base, donation: 300 });
+assert.equal(dn.amount, 2480 + 300);
+assert.equal(dn.ecpay.params.TotalAmount, '2780');
+assert.match(dn.ecpay.params.ItemName, /#抖內 NT\$300 x 1$/);
+assert.equal(row(dn.orderNo)['抖內金額'], 300);
+assert.equal(row(dn.orderNo)['商品小計'], 2420);
+assert.equal(status(dn.orderNo, dn.token).donation, 300);
+assert.equal(row(r1.orderNo)['抖內金額'], '');
+assert.equal(createOrder({ ...base, donation: '' }).amount, 2480);
+for (const v of [-100, 1.5, 'abc', 1e9]) assert.equal(createOrder({ ...base, donation: v }).code, 'INVALID', String(v));
+console.log('✓ donation');
 
 // 3. 驗證錯誤
 const bad = (patch, code) => {
@@ -286,7 +299,7 @@ console.log('✓ schema upgrade adds missing columns');
   ins('訂單_2026Birthday', [OLD_ORDER, ['TB26A', '已付款', new Date(), '2026Birthday', 580, 'tok1', '已寄出']]);
   ins('訂單_Old', [OLD_ORDER, ['OLD1B', '付款中', new Date(), '', 100, 'tok2', '']]);
   const g = (p) => JSON.parse(sb.ctx.doGet({ parameter: p }).body);
-  assert.equal(g({}).schema, '3');
+  assert.equal(g({}).schema, '4');
   const names = [...sb.sheets.keys()];
   assert.ok(names.includes('訂單') && !names.includes('訂單_2026Birthday') && names.includes('（已合併）訂單_Old'));
   const orders = sb.ctx.readTable_(sb.sheets.get('訂單')).rows;
