@@ -87,8 +87,8 @@
         '<span class="col-go"></span>';
       if (c.thumbnail || c.image) b.querySelector('img').src = imgSrc(c.thumbnail || c.image);
       b.querySelector('strong').textContent = c.title;
-      // 只有一種規格時，標題上方直接標 SKU；多規格的在點開後每個規格各自標示
-      if (c.products.length === 1) b.querySelector('strong').insertAdjacentHTML('beforebegin', `<span class="sku">${esc(c.products[0].sku)}</span>`);
+      // 標題上方列出這個周邊所有規格的 SKU
+      b.querySelector('strong').insertAdjacentHTML('beforebegin', `<span class="sku">${c.products.map((p) => `<span>${esc(p.sku)}</span>`).join(' ')}</span>`);
       b.querySelector('.tag').textContent = tag;
       b.querySelector('.col-price').textContent = priceText(c);
       b.querySelector('.col-when').textContent = when;

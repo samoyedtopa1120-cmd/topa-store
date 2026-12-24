@@ -112,6 +112,7 @@ body.store::before { display: none; }
 .cart button { border: 0; background: none; color: var(--ink-soft); font-size: 13px; cursor: pointer; padding: 4px; text-decoration: underline; }
 
 .sku { display: block; color: #7b8794; font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: .03em; overflow-wrap: anywhere; }
+.col-card .sku { display: flex; flex-wrap: wrap; column-gap: 6px; font-size: 10.5px; letter-spacing: 0; margin-bottom: 2px; }
 .product .limit { display: block; font-size: 13px; color: #e0547f; }
 
 /* ---------- To 簽 ---------- */
