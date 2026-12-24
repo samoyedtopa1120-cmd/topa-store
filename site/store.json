@@ -38,6 +38,19 @@
 
   "collections": [
     {
+      "id": "angel-devil-xmas",
+      "title": "天使與惡魔的平安夜",
+      "summary": "限量 12 組大套組",
+      "statusLabel": "首賣",
+      "images": ["img/angel-devil-key.jpg", "img/angel-devil-goods.jpg"],
+      "thumbnail": "img/angel-devil-thumb.jpg",
+      "description": "內容物\n1. 壓克力場景立牌套組（惡魔毛立牌×1、天使帕立牌×1、背景背板×1、底板×1）\n2. 天使與惡魔小吊飾（毛×1、帕×1）\n3. 親簽明信片×1\n4. 電子拍立得×1",
+      "descriptionOpen": true,
+      "products": [
+        { "sku": "XMAS26-SET", "name": "大套組", "desc": "場景立牌＋小吊飾×2＋親簽明信片＋電子拍立得", "price": 1224, "badge": "限量", "limit": 12 }
+      ]
+    },
+    {
       "myacgGid": 7819462,
       "title": "多帕 2026 生日周邊",
       "summary": "厚壓克力磚、大滑鼠墊、親簽明信片",

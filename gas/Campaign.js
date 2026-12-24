@@ -81,7 +81,7 @@ function normalizeCampaign_(id, r) {
     products: (r.products || []).filter(function (p) {
       return p && p.sku && p.name && Number(p.price) >= 0;
     }).map(function (p) {
-      return { sku: String(p.sku), name: String(p.name), group: String(p.group || ''), price: Number(p.price) };
+      return { sku: String(p.sku), name: String(p.name), group: String(p.group || ''), price: Number(p.price), limit: Math.max(0, Number(p.limit) || 0) };
     })
   };
 }

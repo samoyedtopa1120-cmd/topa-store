@@ -87,6 +87,8 @@ body.store::before { display: none; }
 .cart .c-amt { font-weight: 800; color: var(--accent-deep); white-space: nowrap; }
 .cart button { border: 0; background: none; color: var(--ink-soft); font-size: 13px; cursor: pointer; padding: 4px; text-decoration: underline; }
 
+.product .limit { display: block; font-size: 13px; color: #e0547f; }
+
 /* ---------- 抖內金額 ---------- */
 /* 底部明細多了抖內會變長，手機上換行顯示，不要截斷金額 */
 .store .checkout .sum .break { white-space: normal; }

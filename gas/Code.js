@@ -2,6 +2,7 @@
  * Web App 入口。
  *
  *   GET  ?action=campaign&campaign=活動            活動公開資訊（商品、價格、運送方式），前端顯示用
+ *   GET  ?action=stock&campaign=活動               限量商品剩餘數量（限量 − 已付款訂單）
  *   POST ?action=createOrder        前端送單（body: JSON，Content-Type: text/plain）
  *   POST ?action=reportPaid         贊助頁模式：客戶回報已付款
  *   POST ?action=ecpayNotify        綠界 ReturnURL（伺服器對伺服器，付款結果）
@@ -41,6 +42,9 @@ function doGet(e) {
   if (p.action === 'campaign') {
     return json_(safely_(function () { return campaignInfo_(p.campaign); }));
   }
+  if (p.action === 'stock') {
+    return json_(safely_(function () { return stockInfo_(p.campaign); }));
+  }
   // 健康檢查：只回報環境與是否已設定金鑰，不含金鑰內容
   var props = PropertiesService.getScriptProperties().getProperties();
   return json_({
@@ -69,6 +73,33 @@ function campaignInfo_(id) {
       return { sku: p.sku, name: p.name, group: p.group, price: p.price };
     })
   };
+}
+
+/**
+ * 限量商品的剩餘數量：限量總數 − 「已付款」訂單的數量（改成已取消 / 已退款會自動加回來）。
+ * 只供前端顯示與限制，建單時不擋。快取 30 秒，收到付款通知時立即更新。
+ */
+function stockInfo_(id) {
+  var c = loadCampaign_(id);
+  if (!c) throw userError_('BAD_CAMPAIGN', '找不到這個活動');
+  var limited = c.products.filter(function (p) { return p.limit > 0; });
+  if (!limited.length) return { ok: true, left: {} };
+  var cache = CacheService.getScriptCache();
+  var sold = JSON.parse(cache.get('sold') || 'null');
+  if (!sold) {
+    sold = {};
+    readTable_(sheet_(ORDER_SHEET)).rows.forEach(function (o) {
+      if (o['狀態'] !== STATUS.PAID) return;
+      String(o['品項代碼'] || '').split(',').forEach(function (part) {
+        var m = part.trim().match(/^(.+)\*(\d+)$/);
+        if (m) sold[m[1]] = (sold[m[1]] || 0) + Number(m[2]);
+      });
+    });
+    cache.put('sold', JSON.stringify(sold), 30);
+  }
+  var left = {};
+  limited.forEach(function (p) { left[p.sku] = Math.max(0, p.limit - (sold[p.sku] || 0)); });
+  return { ok: true, left: left };
 }
 
 // ---------------------------------------------------------------- 建立訂單
@@ -299,6 +330,7 @@ function handleEcpayCallback_(kind, params) {
       if (updates) {
         updates['最後更新'] = new Date();
         updateObject_(sheet, row, updates);
+        if (updates['狀態'] === STATUS.PAID) CacheService.getScriptCache().remove('sold');
       }
       return { ok: true, redirect: String(order['返回網址'] || '') };
     } finally {

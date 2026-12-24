@@ -25,14 +25,19 @@
   const bySku = {};
   collections.forEach((c) => c.products.forEach((p) => { bySku[p.sku] = { p, c }; }));
   const qty = {};
+  // 限量商品的剩餘數量：先用設定的限量，後端回應後換成「限量 − 已付款」
+  const left = {};
+  const leftOf = (p) => (!p.limit ? Infinity : p.sku in left ? left[p.sku] : p.limit);
+  const isSoldOut = (p) => p.soldOut || leftOf(p) <= 0;
+  const limitText = (p) => (p.sku in left ? `限量 ${p.limit}，剩 ${left[p.sku]}` : `限量 ${p.limit}`);
   const stateOf = (c) => {
     if (c.opens && now() < time(c.opens)) return 'soon';
     if (c.deadline && now() > time(c.deadline)) return 'closed';
-    if (c.products.every((p) => p.soldOut)) return 'soldout';
+    if (c.products.every(isSoldOut)) return 'soldout';
     return 'open';
   };
   const canBuy = (c) => stateOf(c) === 'open';
-  const limitOf = (p) => p.maxQty || S.maxQty || 99;
+  const limitOf = (p) => Math.min(p.maxQty || S.maxQty || 99, leftOf(p));
   const totalQty = () => Object.values(qty).reduce((a, b) => a + b, 0);
   const colQty = (c) => c.products.reduce((a, p) => a + (qty[p.sku] || 0), 0);
   const imgSrc = (src) => (!src ? '' : /^https?:/.test(src) ? src : src);
@@ -49,7 +54,9 @@
     if (st === 'soon') return ['即將開放', fmtTime(c.opens) + ' 開放'];
     if (st === 'closed') return ['已截止', fmtTime(c.deadline) + ' 截止'];
     if (st === 'soldout') return ['已售完', ''];
-    return ['通販中', c.deadline ? fmtTime(c.deadline) + ' 截止' : ''];
+    const limited = c.products.filter((p) => p.limit);
+    const notes = [limited.length === 1 && c.products.length === 1 ? limitText(limited[0]) : '', c.deadline ? fmtTime(c.deadline) + ' 截止' : ''];
+    return [c.statusLabel || '通販中', notes.filter(Boolean).join('・')];
   }
   // ---------- 圖片預先載入 ----------
   const preloaded = new Set();
@@ -128,7 +135,7 @@
     $('sheet-summary').textContent = c.summary || '';
     $('sheet-summary').hidden = !c.summary;
     $('sheet-desc').hidden = !c.description;
-    $('sheet-desc').open = false;
+    $('sheet-desc').open = !!c.descriptionOpen;
     $('sheet-desc-text').textContent = c.description || '';
     renderSheetProducts();
     if (sheet.showModal) sheet.showModal(); else sheet.setAttribute('open', '');
@@ -228,9 +235,9 @@
     }
     const distinctImgs = new Set(c.products.map((p) => p.image).filter(Boolean)).size > 1;
     c.products.forEach((p) => {
-      const off = !canBuy(c) || p.soldOut;
+      const off = !canBuy(c) || isSoldOut(p);
       const el = document.createElement('div');
-      el.className = 'product' + (p.soldOut ? ' soldout' : '') + (qty[p.sku] ? ' picked' : '');
+      el.className = 'product' + (isSoldOut(p) ? ' soldout' : '') + (qty[p.sku] ? ' picked' : '');
       el.innerHTML =
         (distinctImgs && p.image ? '<img alt="" loading="lazy">' : '') +
         '<div class="info"><div class="name"></div><div class="desc"></div><div class="price"></div></div>' +
@@ -244,10 +251,11 @@
         el.querySelector('.name').appendChild(b);
       };
       if (p.badge) badge(p.badge, 'badge');
-      if (p.soldOut) badge('已售完', 'badge badge-out');
+      if (isSoldOut(p)) badge('已售完', 'badge badge-out');
       el.querySelector('.desc').textContent = p.desc;
       el.querySelector('.desc').hidden = !p.desc;
       el.querySelector('.price').textContent = money(p.price);
+      if (p.limit) el.querySelector('.price').insertAdjacentHTML('beforeend', `<span class="limit">${esc(limitText(p))}</span>`);
       const out = el.querySelector('output');
       const minus = el.querySelector('[data-d="-1"]');
       const plus = el.querySelector('[data-d="1"]');
@@ -449,7 +457,18 @@
   idle(() => collections.forEach((c) => preload(c, false)));
 
   // 頁面打開就先喚醒 Apps Script，避免送單時冷啟動要等十幾秒
-  if (S.gasUrl) fetch(S.gasUrl, { mode: 'no-cors' }).catch(() => {});
+  // 有限量商品時，用同一個請求順便取得剩餘數量
+  const hasLimited = collections.some((c) => c.products.some((p) => p.limit));
+  async function loadStock() {
+    const res = await T.getStock(S.gasUrl, S.id);
+    if (res && res.ok && res.left) Object.assign(left, res.left);
+    refresh();
+    if (sheet.open && current) renderSheetProducts();
+  }
+  if (S.gasUrl) {
+    if (hasLimited) loadStock().catch(() => {}); // 讀不到就維持顯示設定的限量數字
+    else fetch(S.gasUrl, { mode: 'no-cors' }).catch(() => {});
+  }
 
   // ---------- 驗證與送出 ----------
   const rules = {
@@ -512,6 +531,12 @@
     submit.disabled = true;
     submit.textContent = '建立訂單中…';
     try {
+      // 買了限量商品：送出前再確認一次剩餘數量（查不到就照常送出）
+      if (Object.keys(qty).some((sku) => bySku[sku] && bySku[sku].p.limit)) {
+        await loadStock().catch(() => {});
+        const over = Object.keys(qty).map((sku) => bySku[sku] && bySku[sku].p).find((p) => p && p.limit && qty[p.sku] > leftOf(p));
+        if (over) throw new Error(leftOf(over) ? `「${bySku[over.sku].c.title}」只剩 ${leftOf(over)} 組，請調整數量` : `「${bySku[over.sku].c.title}」剛剛售完了，請從「已選商品」移除`);
+      }
       const res = await T.createOrder(S.gasUrl, {
         campaign: S.id,
         formVersion: S.formVersion,

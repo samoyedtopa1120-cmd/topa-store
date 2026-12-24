@@ -2,7 +2,7 @@
 window.STORE = {
   "id": "store",
   "title": "多帕周邊",
-  "formVersion": "store@g7819462.g7763595.g6965939.g6805893.g6436630.g5979743.g5903455",
+  "formVersion": "store@angel-devil-xmas.g7819462.g7763595.g6965939.g6805893.g6436630.g5979743.g5903455",
   "gasUrl": "https://script.google.com/macros/s/AKfycbwJPXzM3ms6IF6wekTZsuFDMbyCONeg0RHYYXt3z1I1zkJE_P68mFmSCgKziR00hw8V/exec",
   "baseUrl": "https://samoyedtopa1120-cmd.github.io/topa-store",
   "paymentMode": "aio",
@@ -35,6 +35,40 @@ window.STORE = {
   "note": null,
   "collections": [
     {
+      "id": "angel-devil-xmas",
+      "title": "天使與惡魔的平安夜",
+      "summary": "限量 12 組大套組",
+      "images": [
+        "assets/opt/img__angel-devil-key.w1200.jpg",
+        "assets/opt/img__angel-devil-goods.w1200.jpg"
+      ],
+      "image": "assets/opt/img__angel-devil-key.w1200.jpg",
+      "imageAlt": "天使與惡魔的平安夜",
+      "description": "內容物\n1. 壓克力場景立牌套組（惡魔毛立牌×1、天使帕立牌×1、背景背板×1、底板×1）\n2. 天使與惡魔小吊飾（毛×1、帕×1）\n3. 親簽明信片×1\n4. 電子拍立得×1",
+      "descriptionOpen": true,
+      "statusLabel": "首賣",
+      "opens": "",
+      "deadline": "",
+      "hidden": false,
+      "priceMin": 1224,
+      "priceMax": 1224,
+      "products": [
+        {
+          "sku": "XMAS26-SET",
+          "gid": "XMAS26-SET",
+          "name": "大套組",
+          "desc": "場景立牌＋小吊飾×2＋親簽明信片＋電子拍立得",
+          "price": 1224,
+          "badge": "限量",
+          "image": "",
+          "soldOut": false,
+          "maxQty": 0,
+          "limit": 12
+        }
+      ],
+      "thumbnail": "assets/opt/img__angel-devil-thumb.t160.jpg"
+    },
+    {
       "id": "g7819462",
       "title": "多帕 2026 生日周邊",
       "summary": "厚壓克力磚、大滑鼠墊、親簽明信片",
@@ -44,6 +78,8 @@ window.STORE = {
       "image": "assets/opt/2026Birthday__img__key-visual.w1200.jpg",
       "imageAlt": "多帕 2026 生日周邊",
       "description": "本次販售商品：\n1.雙層印刷厚壓克力磚（15*10*2cm）\n2.大滑鼠墊（700*400*4mm）\n3.親簽明信片\n\n商品圖面：本次生日主視覺（本表單原圖&直播封面）\n\n大套組之生日快樂之我全都要（厚壓克力磚+親簽明信片+大滑鼠墊）（NT1120）\n防身武器好安心（厚壓克力磚）（NT650）\n滑鼠也滑狗（大滑鼠墊）（NT520）",
+      "descriptionOpen": false,
+      "statusLabel": "",
       "opens": "",
       "deadline": "",
       "hidden": false,
@@ -59,7 +95,8 @@ window.STORE = {
           "badge": "套組",
           "image": "assets/myacg/v035_v7810855v16_NqedN_20261120200501.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         },
         {
           "sku": "ACRYLIC",
@@ -70,7 +107,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v7810855v16_NqedN_20261120200501.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         },
         {
           "sku": "MOUSEPAD",
@@ -81,7 +119,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v7810855v16_NqedN_20261120200501.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         }
       ],
       "thumbnail": "assets/opt/2026Birthday__img__key-visual.t160.jpg"
@@ -96,6 +135,8 @@ window.STORE = {
       "image": "assets/opt/assets__myacg__7763595_1_202611120033306.w1200.jpg",
       "imageAlt": "二周年：食虫植物贊助",
       "description": "【食虫植物cover贊助】植物認養活動！\n二週年發佈的新歌，食虫植物的贊助回饋周邊！\n非常謝謝購買者的贊助！\n詳細規則於表單中！\n\n下單後請填寫表單：https://forms.gle/uzcsUSGCkcg5gVaA6\n\np.s.印刷客製化明信片預購至11/11，若11/11後，則文字採用手寫！",
+      "descriptionOpen": false,
+      "statusLabel": "",
       "opens": "",
       "deadline": "",
       "hidden": false,
@@ -111,7 +152,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v7754987v51_NqedN_20261112003502.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         },
         {
           "sku": "G7763596",
@@ -122,7 +164,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v7754987v51_NqedN_20261112003502.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         }
       ],
       "thumbnail": "assets/opt/assets__myacg__7763595_1_202611120033306.t160.jpg"
@@ -137,6 +180,8 @@ window.STORE = {
       "image": "assets/opt/assets__myacg___1_202603252256408.w1200.jpg",
       "imageAlt": "《多魚的我們》原創曲應援",
       "description": "小小打CALL：1.雙人親簽名明信片*1 2.透明背卡貼紙（A6） 3.串串吊飾（多魚）（36.23*19.39mm&30.44*18.27mm）\n\n大大的LOVE：1.超厚壓克力磚（10*15*2cm）2.ASMR 3.雙人親簽名明信片*1 4.透明背卡貼紙（A6） 5.串串吊飾（多魚）（36.23*19.39mm&30.44*18.27mm） 6.資訊欄贊助掛名（請於訂單備註的地方備註希望被寫在歌曲資訊欄之名稱）\n\n特別的LOVE：1.多魚手寫感謝明信片*2（多魷分開各寫一張） 2.超厚壓克力磚（10*15*2cm） 3.ASMR 4.雙人親簽名明信片*1 5.透明背卡貼紙（A6） 6.串串吊飾（多魚）（36.23*19.39mm&30.44*18.27mm） 7.資訊欄贊助掛名（請於訂單備註的地方備註希望被寫在歌曲資訊欄之名稱）\n\np.s.特別的LOVE套組，還會有神秘的小驚喜喔",
+      "descriptionOpen": false,
+      "statusLabel": "",
       "opens": "",
       "deadline": "",
       "hidden": false,
@@ -152,7 +197,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v6957443v39_NqedN_20260325232501.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         },
         {
           "sku": "G6965940",
@@ -163,7 +209,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v6957443v39_NqedN_20260325232501.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         },
         {
           "sku": "G6965941",
@@ -174,7 +221,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v6957443v39_NqedN_20260325232501.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         }
       ],
       "thumbnail": "assets/opt/img__duoyu-thumb.t160.jpg"
@@ -189,6 +237,8 @@ window.STORE = {
       "image": "assets/opt/assets__myacg___1_202602061257127.w1200.jpg",
       "imageAlt": "FF46 周邊場後通販",
       "description": "",
+      "descriptionOpen": false,
+      "statusLabel": "",
       "opens": "",
       "deadline": "",
       "hidden": false,
@@ -204,7 +254,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v6797416v54_NqedN_20260206130002.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         },
         {
           "sku": "G6805909",
@@ -215,7 +266,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v6797416v54_NqedN_20260206130002.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         },
         {
           "sku": "G6805894",
@@ -226,7 +278,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v6797416v54_NqedN_20260206130002.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         },
         {
           "sku": "G6805895",
@@ -237,7 +290,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v6797416v54_NqedN_20260206130002.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         },
         {
           "sku": "G6805896",
@@ -248,7 +302,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v6797416v54_NqedN_20260206130002.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         },
         {
           "sku": "G6805897",
@@ -259,7 +314,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v6797416v54_NqedN_20260206130002.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         },
         {
           "sku": "G6805898",
@@ -270,7 +326,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v6797416v54_NqedN_20260206130002.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         },
         {
           "sku": "G6805899",
@@ -281,7 +338,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v6797416v54_NqedN_20260206130002.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         }
       ],
       "thumbnail": "assets/opt/assets__myacg___1_202602061257127.t160.jpg"
@@ -298,6 +356,8 @@ window.STORE = {
       "image": "assets/myacg/_1_202510241909451.jpg",
       "imageAlt": "2025 一周年紀念周邊",
       "description": "在2025/11/20前下單，贈送【親簽明信片】！\nꕤ大套組內容ꕤ\n1.厚壓克力裝飾畫\n2.養樂多金屬徽章\n3.厚壓克力透卡\n4.多多飯友\n5.耶耶喝水木製杯墊\n\nꕤ小套組內容ꕤ\n1.厚壓克力透卡\n2.多多飯友\n3.耶耶喝水木製杯墊\n\n滑鼠墊規格：700*400*4mm\n繪師：Rocks老師（主視覺、徽章、飯友）、喵大福老師（杯墊）",
+      "descriptionOpen": false,
+      "statusLabel": "",
       "opens": "",
       "deadline": "",
       "hidden": false,
@@ -313,7 +373,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v6431392v89_NqedN_20261124210502.jpg",
           "soldOut": true,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         },
         {
           "sku": "G6436631",
@@ -324,7 +385,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v6431392v89_NqedN_20261124210502.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         },
         {
           "sku": "G6436633",
@@ -335,7 +397,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v6431392v89_NqedN_20261124210502.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         },
         {
           "sku": "G6439845",
@@ -346,7 +409,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v6431392v89_NqedN_20261124210502.jpg",
           "soldOut": true,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         }
       ],
       "thumbnail": "assets/opt/assets__myacg___1_202510241909451.t160.jpg"
@@ -364,6 +428,8 @@ window.STORE = {
       "image": "assets/myacg/_1_202506181912242.jpg",
       "imageAlt": "薩摩耶大量發生中",
       "description": "各種薩摩耶大量發生中！\n\n壓克力吊飾尺寸約為6CM\n（A、D款吊飾扣為星星；B、C款吊飾扣為貓耳）\n防水PVC貼紙一包4張（不同款），尺寸約6*6\n\n我全都要：包含4款吊飾+酒精瓶+防水貼紙各1\n\n繪師：ゆゆず老師",
+      "descriptionOpen": false,
+      "statusLabel": "",
       "opens": "",
       "deadline": "",
       "hidden": false,
@@ -379,7 +445,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v5973915v37_NqedN_20250619141001.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         },
         {
           "sku": "G5979744",
@@ -390,7 +457,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v5973915v37_NqedN_20250619141001.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         },
         {
           "sku": "G5979745",
@@ -401,7 +469,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v5973915v37_NqedN_20250619141001.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         },
         {
           "sku": "G5979746",
@@ -412,7 +481,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v5973915v37_NqedN_20250619141001.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         },
         {
           "sku": "G5979748",
@@ -423,7 +493,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v5973915v37_NqedN_20250619141001.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         },
         {
           "sku": "G5979749",
@@ -434,7 +505,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v5973915v37_NqedN_20250619141001.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         },
         {
           "sku": "G5982146",
@@ -445,7 +517,8 @@ window.STORE = {
           "badge": "",
           "image": "assets/myacg/v035_v5973915v37_NqedN_20250619141001.jpg",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         }
       ],
       "thumbnail": "assets/opt/assets__myacg___1_202506181912242.t160.jpg"
@@ -461,6 +534,8 @@ window.STORE = {
       "image": "assets/myacg/5903455_1_202505282131184.jpg",
       "imageAlt": "多毛冰淇淋搖搖立牌",
       "description": "炎炎夏日，不來點ice cream嗎～\n\n由曉老師繪製的可愛多帕x毛毛吃冰淇淋圖！\n繪師老師推特：https://www.plurk.com/b777888965\n\n尺寸約為7*7CM",
+      "descriptionOpen": false,
+      "statusLabel": "",
       "opens": "",
       "deadline": "",
       "hidden": false,
@@ -476,7 +551,8 @@ window.STORE = {
           "badge": "",
           "image": "",
           "soldOut": false,
-          "maxQty": 0
+          "maxQty": 0,
+          "limit": 0
         }
       ],
       "thumbnail": "assets/opt/assets__myacg__5903455_1_202505282131184.t160.jpg"

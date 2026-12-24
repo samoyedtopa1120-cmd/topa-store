@@ -62,6 +62,11 @@
     return callGas(gasUrl + '?' + q.toString(), { method: 'GET' });
   }
 
+  /** 限量商品的剩餘數量：{ ok, left: { 商品代碼: 剩餘 } } */
+  function getStock(gasUrl, campaign) {
+    return callGas(gasUrl + '?' + new URLSearchParams({ action: 'stock', campaign }).toString(), { method: 'GET' });
+  }
+
   function reportPaid(gasUrl, campaign, orderNo, token) {
     return callGas(gasUrl + '?action=reportPaid', {
       method: 'POST',
@@ -70,5 +75,5 @@
     });
   }
 
-  window.TopaOrder = { formatNT, createOrder, redirectToEcpay, getStatus, getCampaign, reportPaid };
+  window.TopaOrder = { formatNT, createOrder, redirectToEcpay, getStatus, getCampaign, getStock, reportPaid };
 })();

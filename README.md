@@ -82,6 +82,23 @@ site/store.json（手動設定）───────────┤
 | `hidden` | `true` = 暫時不顯示這個周邊 | 顯示 |
 | `variants` | 個別規格的設定，見第 3 節 | 全部照買動漫 |
 
+**不在買動漫上的周邊**：不填 `myacgGid`，改填 `id`（英數字）和 `products`，不受同步影響：
+
+```json
+{
+  "id": "angel-devil-xmas",
+  "title": "天使與惡魔的平安夜",
+  "statusLabel": "首賣",
+  "images": ["img/a.jpg", "img/b.jpg"],
+  "description": "內容物…",
+  "descriptionOpen": true,
+  "products": [{ "sku": "XMAS26-SET", "name": "大套組", "price": 1224, "limit": 12 }]
+}
+```
+
+- `statusLabel`：綠色標籤的文字，省略時是「通販中」（買動漫的周邊也能用）。
+- `limit`：限量總數。商店頁顯示「限量 12，剩 N」，剩餘 = 限量 − 狀態為「已付款」的訂單數量；改成已取消 / 已退款會自動加回來。這是前端限制，付款中的訂單不會先保留，最後幾組可能有人同時結帳而超賣。
+
 > 自己準備首圖：把圖片放到 `docs/img/`（建議寬 1200px、16:9、300KB 以內），`heroImage` 填 `img/檔名.jpg`。
 
 ---

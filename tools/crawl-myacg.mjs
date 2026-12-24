@@ -289,7 +289,7 @@ async function main() {
   const configured = new Set();
   try {
     const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/store.json'), 'utf8'));
-    for (const c of cfg.collections || []) if (!c.hidden) configured.add(String(c.myacgGid));
+    for (const c of cfg.collections || []) if (!c.hidden && c.myacgGid) configured.add(String(c.myacgGid));
   } catch {}
   const clean = (p) => { const { stale, missing, ...rest } = p; return rest; };
 

@@ -106,6 +106,27 @@ assert.equal(createOrder({ ...base, donation: '' }).amount, 2480);
 for (const v of [-100, 1.5, 'abc', 1e9]) assert.equal(createOrder({ ...base, donation: v }).code, 'INVALID', String(v));
 console.log('✓ donation');
 
+// 2c. 限量：只有「已付款」會扣剩餘數量，取消 / 退款會加回來
+{
+  const cat = clone(CATALOG);
+  cat.campaigns.store.products.push({ sku: 'LTD', name: '限量套組', price: 1224, group: '平安夜', limit: 12 });
+  setCatalog(cat);
+  const left = () => { ctx.CacheService.getScriptCache().remove('sold'); return get({ action: 'stock', campaign: 'store' }).left; };
+  assert.deepEqual(left(), { LTD: 12 });
+  const a = createOrder({ ...base, items: [{ sku: 'LTD', qty: 2 }, { sku: 'ACRYLIC', qty: 1 }] });
+  assert.deepEqual(left(), { LTD: 12 }); // 付款中不扣
+  post('ecpayNotify', signed({ MerchantTradeNo: a.orderNo, RtnCode: '1', TradeAmt: String(a.amount), PaymentType: 'Credit_CreditCard' }));
+  assert.deepEqual(get({ action: 'stock', campaign: 'store' }).left, { LTD: 10 }); // 付款通知會清快取
+  setCell(a.orderNo, '狀態', '已退款');
+  assert.deepEqual(left(), { LTD: 12 });
+  setCell(a.orderNo, '狀態', '已付款');
+  ctx.updateObject_(orderSheet(), ctx.findRow_(orderSheet(), a.orderNo), { '品項代碼': 'LTD*99' });
+  assert.deepEqual(left(), { LTD: 0 }); // 不會變負數
+  setCatalog(clone(CATALOG));
+  assert.deepEqual(get({ action: 'stock', campaign: 'store' }).left, {});
+  console.log('✓ limited stock counts paid orders only');
+}
+
 // 3. 驗證錯誤
 const bad = (patch, code) => {
   const r = createOrder({ ...base, ...patch });

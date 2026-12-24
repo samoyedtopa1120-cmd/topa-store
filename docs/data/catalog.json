@@ -25,6 +25,13 @@
       ],
       "products": [
         {
+          "sku": "XMAS26-SET",
+          "name": "大套組",
+          "price": 1224,
+          "group": "天使與惡魔的平安夜",
+          "limit": 12
+        },
+        {
           "sku": "BDAY-SET",
           "name": "生日快樂之我全都要",
           "price": 1120,

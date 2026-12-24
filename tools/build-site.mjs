@@ -51,18 +51,25 @@ const collections = [];
 const legacy = [];
 
 for (const c of config.collections || []) {
-  const gid = String(c.myacgGid || '');
-  const src = findProduct(gid);
+  // 不在買動漫上的周邊：自己寫 id 和 products，轉成和買動漫資料一樣的格式往下處理
+  const own = Array.isArray(c.products);
+  if (own && !/^[A-Za-z0-9_-]{1,40}$/.test(c.id || '')) { fail(`自訂周邊「${c.title || ''}」的 id 只能用英數字、- 或 _`); continue; }
+  const gid = own ? c.id : String(c.myacgGid || '');
+  const src = own
+    ? { title: c.title, description: '', variants: c.products.map((p) => ({ gid: p.sku, name: p.name, price: p.price, stock: null })) }
+    : findProduct(gid);
   if (!src) { warn(`買動漫資料裡找不到商品 ${gid}（可能已下架），略過`); continue; }
   if (src.missing) warn(`商品 ${gid}（${src.title}）這次在買動漫找不到，沿用上次的資料`);
   if (src.stale) warn(`商品 ${gid}（${src.title}）這次抓取失敗，沿用上次的資料`);
   const title = c.title || cleanTitle(src.title);
-  const vcfg = c.variants || {};
+  const vcfg = own ? Object.fromEntries(c.products.map((p) => [p.sku, p])) : c.variants || {};
   const products = [];
   for (const v of src.variants) {
     const o = vcfg[v.gid] || {};
     if (o.hidden) continue;
     const sku = o.sku || 'G' + v.gid;
+    if (!/^[A-Za-z0-9_-]{1,40}$/.test(sku)) fail(`商品代碼「${sku}」只能用英數字、- 或 _`);
+    if (o.limit != null && !(Number.isInteger(o.limit) && o.limit > 0)) fail(`${title}「${o.name || v.name}」的 limit 必須是正整數`);
     if (skus.has(sku)) fail(`商品代碼 ${sku} 重複（${skus.get(sku)}、${title}）`);
     skus.set(sku, title);
     const price = o.price != null ? Number(o.price) : Number(v.price);
@@ -75,14 +82,15 @@ for (const c of config.collections || []) {
       price,
       badge: o.badge || '',
       image: o.image || v.imageLocal || '',
-      soldOut: o.soldOut != null ? !!o.soldOut : !!(S.soldOutWhenMyacgEmpty && Number(v.stock) === 0),
-      maxQty: Number(o.maxQty) || 0
+      soldOut: o.soldOut != null ? !!o.soldOut : !!(S.soldOutWhenMyacgEmpty && v.stock != null && Number(v.stock) === 0),
+      maxQty: Number(o.maxQty) || 0,
+      limit: Number(o.limit) || 0 // 限量總數，0 = 不限；剩餘數量由後端依「已付款」訂單計算
     });
   }
   if (!products.length) { warn(`${title} 沒有可販售的規格，略過`); continue; }
   const prices = products.map((p) => p.price);
   const col = {
-    id: 'g' + gid,
+    id: own ? gid : 'g' + gid,
     title,
     summary: c.summary || '',
     // 圖庫：store.json 的 images ＞ heroImage（單張）＞ 買動漫的所有商品圖
@@ -92,6 +100,8 @@ for (const c of config.collections || []) {
     image: '',
     imageAlt: c.heroAlt || title,
     description: c.description != null ? c.description : src.description || '',
+    descriptionOpen: !!c.descriptionOpen,
+    statusLabel: c.statusLabel || '',
     opens: c.opens || '',
     deadline: c.deadline || '',
     hidden: !!c.hidden,
@@ -132,7 +142,7 @@ const payment = {
   freeShippingOver: Number(S.freeShippingOver) || 0,
   shipping: S.shipping.map((m) => ({ name: m.name, type: m.type, fee: Number(m.fee) }))
 };
-const lean = (products, group) => products.map((p) => ({ sku: p.sku, name: p.name, price: p.price, group }));
+const lean = (products, group) => products.map((p) => ({ sku: p.sku, name: p.name, price: p.price, group, ...(p.limit ? { limit: p.limit } : {}) }));
 
 const catalog = {
   version: 1,
