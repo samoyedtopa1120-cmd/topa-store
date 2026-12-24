@@ -87,6 +87,8 @@
         '<span class="col-go"></span>';
       if (c.thumbnail || c.image) b.querySelector('img').src = imgSrc(c.thumbnail || c.image);
       b.querySelector('strong').textContent = c.title;
+      // 只有一種規格時，標題上方直接標 SKU；多規格的在點開後每個規格各自標示
+      if (c.products.length === 1) b.querySelector('strong').insertAdjacentHTML('beforebegin', `<span class="sku">${esc(c.products[0].sku)}</span>`);
       b.querySelector('.tag').textContent = tag;
       b.querySelector('.col-price').textContent = priceText(c);
       b.querySelector('.col-when').textContent = when;
@@ -298,10 +300,11 @@
       el.className = 'product' + (isSoldOut(p) ? ' soldout' : '') + (qty[p.sku] ? ' picked' : '');
       el.innerHTML =
         (distinctImgs && p.image ? '<img alt="" loading="lazy">' : '') +
-        '<div class="info"><div class="name"></div><div class="desc"></div><div class="price"></div></div>' +
+        '<div class="info"><div class="sku"></div><div class="name"></div><div class="desc"></div><div class="price"></div></div>' +
         '<div class="stepper"><button type="button" data-d="-1" aria-label="減少">−</button>' +
         '<output aria-live="polite">0</output><button type="button" data-d="1" aria-label="增加">＋</button></div>';
       if (distinctImgs && p.image) el.querySelector('img').src = imgSrc(p.image);
+      el.querySelector('.sku').textContent = p.sku;
       el.querySelector('.name').textContent = p.name;
       const badge = (text, cls) => {
         const b = document.createElement('span');
