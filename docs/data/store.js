@@ -37,7 +37,7 @@ window.STORE = {
       "amount": 15
     },
     {
-      "label": "請多帕喝草莓奶酪",
+      "label": "請多帕喝絲絨草莓奶酪",
       "amount": 99
     }
   ],
