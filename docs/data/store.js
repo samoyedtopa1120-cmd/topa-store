@@ -33,7 +33,7 @@ window.STORE = {
   "footer": "謝謝大家的支持！汪汪汪汪汪",
   "questions": [],
   "note": {
-    "label": "想補充的事",
+    "label": "備註",
     "placeholder": "有需要再填就好"
   },
   "collections": [

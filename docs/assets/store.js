@@ -450,10 +450,9 @@
       field.querySelector('label').textContent = S.note.label || '備註';
       field.querySelector('label').insertAdjacentHTML('beforeend', '<span class="opt">選填</span>');
       if (S.note.placeholder) field.querySelector('textarea').placeholder = S.note.placeholder;
-      box.appendChild(field);
+      $('email').closest('.field').after(field); // 接在 Email 下面
     }
-    $('questions-section').hidden = !questions.length && !S.note;
-    if (!questions.length) $('questions-title').textContent = '備註'; // 只有備註欄、沒有自訂題目
+    $('questions-section').hidden = !questions.length;
   })();
   function answer(i) {
     const q = questions[i];

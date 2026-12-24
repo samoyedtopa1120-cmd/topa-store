@@ -202,7 +202,7 @@ site/store.json（手動設定）───────────┤
 | `radio` | 單選 |
 | `checkbox` | 複選 |
 
-- `required: true` 為必填（只在網頁檢查）；`hint` 是題目下方的小字；不需要備註欄就寫 `"note": null`。
+- `required: true` 為必填（只在網頁檢查）；`hint` 是題目下方的小字；備註欄顯示在 Email 下面，不需要就寫 `"note": null`。
 - 答案存在訂單的「自訂欄位」，一題一行「題目：答案」；備註存在「買家備註」。
 
 ---
