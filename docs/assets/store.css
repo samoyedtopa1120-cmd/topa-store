@@ -103,6 +103,16 @@ body.store::before { display: none; }
 
 .product .limit { display: block; font-size: 13px; color: #e0547f; }
 
+/* ---------- To 簽 ---------- */
+.sign { grid-column: 1 / -1; margin-top: 8px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.sign-q { margin: 0 0 8px; font-weight: 700; font-size: 15px; }
+.sign .chip { margin: 0; }
+.sign-slide { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility .3s; }
+.sign-slide > .field { overflow: hidden; margin: 0; padding: 0 4px; }
+.sign.open .sign-slide { grid-template-rows: 1fr; visibility: visible; }
+.sign-slide .field > label { margin-top: 12px; }
+.sign-slide .field > :last-child { margin-bottom: 4px; }
+
 /* ---------- 抖內金額 ---------- */
 /* 底部明細多了抖內會變長，手機上換行顯示，不要截斷金額 */
 .store .checkout .sum .break { white-space: normal; }

@@ -84,6 +84,7 @@ for (const c of config.collections || []) {
       image: o.image || v.imageLocal || '',
       soldOut: o.soldOut != null ? !!o.soldOut : !!(S.soldOutWhenMyacgEmpty && v.stock != null && Number(v.stock) === 0),
       maxQty: Number(o.maxQty) || 0,
+      sign: !!o.sign, // 詢問要不要 To 簽
       limit: Number(o.limit) || 0 // 限量總數，0 = 不限；剩餘數量由後端依「已付款」訂單計算
     });
   }

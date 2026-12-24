@@ -111,12 +111,64 @@
       li.innerHTML = '<span class="c-name"><span></span><small></small></span><span class="c-amt"></span>' +
         '<button type="button" data-act="edit">修改</button><button type="button" data-act="del">移除</button>';
       li.querySelector('.c-name span').textContent = `${p.name} × ${qty[sku]}`;
-      li.querySelector('small').textContent = c.title;
+      li.querySelector('small').textContent = c.title +
+        (p.sign && signOf(sku).want ? `・To 簽：${signOf(sku).name.trim() || '（還沒填名字）'}` : '');
       li.querySelector('.c-amt').textContent = money(p.price * qty[sku]);
       li.querySelector('[data-act="edit"]').addEventListener('click', () => openSheet(c));
       li.querySelector('[data-act="del"]').addEventListener('click', () => { delete qty[sku]; refresh(); });
       $('cart').appendChild(li);
     });
+  }
+
+  // ---------- To 簽（商品設定 sign: true） ----------
+  // sign[sku] = { want: 是否要 To 簽, name: 名字 }；送出時寫進訂單的「自訂欄位」
+  const sign = {};
+  const signOf = (sku) => sign[sku] || (sign[sku] = { want: false, name: '' });
+  const signMissing = (p) => p.sign && qty[p.sku] > 0 && signOf(p.sku).want && !signOf(p.sku).name.trim();
+  function renderSign(p, off) {
+    const st = signOf(p.sku);
+    const el = document.createElement('div');
+    el.className = 'sign';
+    el.innerHTML = '<p class="sign-q">明信片要 To 簽嗎？</p>' +
+      '<div class="chips"><label class="chip"><input type="radio" value="0"><span>不用</span></label>' +
+      '<label class="chip"><input type="radio" value="1"><span>要 To 簽</span></label></div>' +
+      '<div class="sign-slide"><div class="field"><label>To 簽要寫的名字<span class="req" aria-hidden="true">*</span></label>' +
+      '<input type="text" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="例：小明">' +
+      '<span class="sub">買多組要寫不同名字的話，用「、」分開</span><span class="err">請填寫 To 簽的名字</span></div></div>';
+    const input = el.querySelector('input[type="text"]');
+    const label = el.querySelector('.field label');
+    input.id = 'sign-' + p.sku;
+    label.htmlFor = input.id;
+    input.value = st.name;
+    const sync = () => {
+      el.classList.toggle('open', st.want);
+      input.disabled = off || !st.want;
+      if (!st.want) el.querySelector('.field').classList.remove('invalid');
+    };
+    el.querySelectorAll('input[type="radio"]').forEach((r) => {
+      r.name = 'sign-want-' + p.sku;
+      r.checked = (r.value === '1') === st.want;
+      r.disabled = off;
+      r.addEventListener('change', () => {
+        st.want = r.value === '1';
+        sync();
+        if (st.want) input.focus({ preventScroll: true });
+      });
+    });
+    input.addEventListener('input', () => { st.name = input.value; if (st.name.trim()) el.querySelector('.field').classList.remove('invalid'); });
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); input.blur(); } });
+    sync();
+    return el;
+  }
+  /** 選了要 To 簽但沒填名字：標紅並捲到欄位，回傳 true 表示有缺 */
+  function flagMissingSign(c) {
+    const p = c.products.find(signMissing);
+    if (!p) return false;
+    const input = $('sign-' + p.sku);
+    input.closest('.field').classList.add('invalid');
+    input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    input.focus({ preventScroll: true });
+    return true;
   }
 
   // ---------- 規格視窗 ----------
@@ -274,6 +326,7 @@
         box.querySelectorAll('.product').forEach((x) => x._sync && x._sync());
         updateSheetSum();
       }));
+      if (p.sign) el.appendChild(renderSign(p, off));
       el._sync = sync;
       sync();
       box.appendChild(el);
@@ -287,7 +340,7 @@
     $('sheet-sum').innerHTML = n ? `這個周邊已選 ${n} 件　<b>${esc(money(sub))}</b>` : '還沒有選擇';
     $('sheet-done').textContent = n ? '完成，回到結帳' : '關閉';
   }
-  $('sheet-done').addEventListener('click', closeSheet);
+  $('sheet-done').addEventListener('click', () => { if (!flagMissingSign(current)) closeSheet(); });
   $('sheet-close').addEventListener('click', closeSheet);
   sheet.addEventListener('click', (e) => { if (e.target === sheet) closeSheet(); }); // 點背景關閉
   sheet.addEventListener('close', () => {
@@ -463,7 +516,7 @@
     const res = await T.getStock(S.gasUrl, S.id);
     if (res && res.ok && res.left) Object.assign(left, res.left);
     refresh();
-    if (sheet.open && current) renderSheetProducts();
+    if (sheet.open && current && !(document.activeElement && document.activeElement.closest('.sign'))) renderSheetProducts();
   }
   if (S.gasUrl) {
     if (hasLimited) loadStock().catch(() => {}); // 讀不到就維持顯示設定的限量數字
@@ -509,6 +562,9 @@
       return showError(`「${expired.map((c) => c.title).join('、')}」已無法購買，請在「已選商品」移除後再送出`, $('cart-box'));
     }
 
+    const noName = Object.keys(qty).map((sku) => bySku[sku]).find((x) => x && signMissing(x.p));
+    if (noName) { openSheet(noName.c); flagMissingSign(noName.c); return; }
+
     const firstBad = Object.keys(rules).filter((id) => !check(id))[0];
     const badQ = questions.map((_, i) => i).filter((i) => !checkQuestion(i))[0];
     const hasItems = refresh() > 0;
@@ -544,7 +600,13 @@
         shipping: { method: method.name, storeName: shown('storeName'), storeId: shown('storeId'), address: shown('address') },
         items: Object.keys(qty).filter((sku) => qty[sku] > 0 && bySku[sku]).map((sku) => ({ sku, qty: qty[sku] })),
         donation: donation(),
-        extra: questions.map((q, i) => ({ q: q.label, a: answer(i) })),
+        extra: [
+          ...Object.keys(qty).filter((sku) => qty[sku] > 0 && bySku[sku] && bySku[sku].p.sign).map((sku) => ({
+            q: `【${bySku[sku].c.title}】To簽`,
+            a: signOf(sku).want ? signOf(sku).name.trim() : '不用'
+          })),
+          ...questions.map((q, i) => ({ q: q.label, a: answer(i) }))
+        ],
         note: $('note') ? $('note').value.trim() : '',
         agree: true,
         hp: $('hp').value,

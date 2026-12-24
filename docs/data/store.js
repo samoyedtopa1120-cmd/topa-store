@@ -64,6 +64,7 @@ window.STORE = {
           "image": "",
           "soldOut": false,
           "maxQty": 0,
+          "sign": true,
           "limit": 12
         }
       ],
@@ -98,6 +99,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v7810855v16_NqedN_20261120200501.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         },
         {
@@ -110,6 +112,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v7810855v16_NqedN_20261120200501.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         },
         {
@@ -122,6 +125,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v7810855v16_NqedN_20261120200501.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         }
       ],
@@ -156,6 +160,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v7754987v51_NqedN_20261112003502.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         },
         {
@@ -168,6 +173,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v7754987v51_NqedN_20261112003502.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         }
       ],
@@ -202,6 +208,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v6957443v39_NqedN_20260325232501.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         },
         {
@@ -214,6 +221,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v6957443v39_NqedN_20260325232501.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         },
         {
@@ -226,6 +234,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v6957443v39_NqedN_20260325232501.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         }
       ],
@@ -260,6 +269,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v6797416v54_NqedN_20260206130002.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         },
         {
@@ -272,6 +282,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v6797416v54_NqedN_20260206130002.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         },
         {
@@ -284,6 +295,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v6797416v54_NqedN_20260206130002.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         },
         {
@@ -296,6 +308,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v6797416v54_NqedN_20260206130002.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         },
         {
@@ -308,6 +321,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v6797416v54_NqedN_20260206130002.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         },
         {
@@ -320,6 +334,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v6797416v54_NqedN_20260206130002.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         },
         {
@@ -332,6 +347,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v6797416v54_NqedN_20260206130002.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         },
         {
@@ -344,6 +360,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v6797416v54_NqedN_20260206130002.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         }
       ],
@@ -380,6 +397,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v6431392v89_NqedN_20261124210502.jpg",
           "soldOut": true,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         },
         {
@@ -392,6 +410,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v6431392v89_NqedN_20261124210502.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         },
         {
@@ -404,6 +423,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v6431392v89_NqedN_20261124210502.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         },
         {
@@ -416,6 +436,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v6431392v89_NqedN_20261124210502.jpg",
           "soldOut": true,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         }
       ],
@@ -453,6 +474,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v5973915v37_NqedN_20250619141001.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         },
         {
@@ -465,6 +487,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v5973915v37_NqedN_20250619141001.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         },
         {
@@ -477,6 +500,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v5973915v37_NqedN_20250619141001.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         },
         {
@@ -489,6 +513,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v5973915v37_NqedN_20250619141001.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         },
         {
@@ -501,6 +526,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v5973915v37_NqedN_20250619141001.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         },
         {
@@ -513,6 +539,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v5973915v37_NqedN_20250619141001.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         },
         {
@@ -525,6 +552,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v5973915v37_NqedN_20250619141001.jpg",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         }
       ],
@@ -560,6 +588,7 @@ window.STORE = {
           "image": "",
           "soldOut": false,
           "maxQty": 0,
+          "sign": false,
           "limit": 0
         }
       ],
