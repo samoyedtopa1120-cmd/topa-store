@@ -567,6 +567,19 @@
     refresh();
     if (sheet.open && current && !(document.activeElement && document.activeElement.closest('.sign'))) renderSheetProducts();
   }
+  // 頁尾：複製直播用剩餘數量頁的網址
+  $('live-left').hidden = !hasLimited;
+  $('copy-left').addEventListener('click', async () => {
+    const url = new URL('left.html', location.href).href;
+    const btn = $('copy-left');
+    try {
+      await navigator.clipboard.writeText(url);
+      btn.textContent = '已複製 ✓';
+      setTimeout(() => { btn.textContent = '複製連結'; }, 2000);
+    } catch (err) {
+      window.prompt('請手動複製這個網址', url); // 瀏覽器不允許自動複製時
+    }
+  });
   if (S.gasUrl) {
     if (hasLimited) {
       // 開著頁面時每 30 秒更新剩餘數量；分頁在背景時不查，切回來馬上查一次
