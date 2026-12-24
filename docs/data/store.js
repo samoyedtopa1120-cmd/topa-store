@@ -44,7 +44,7 @@ window.STORE = {
       ],
       "image": "assets/opt/img__angel-devil-key.w1200.jpg",
       "imageAlt": "天使與惡魔的平安夜",
-      "description": "內容物\n1. 壓克力場景立牌套組（惡魔毛立牌×1、天使帕立牌×1、背景背板×1、底板×1）\n2. 天使與惡魔小吊飾（毛×1、帕×1）\n3. 親簽明信片×1\n4. 電子拍立得×1",
+      "description": "（向右滑可以看到商品圖）\n\n內容物\n1. 壓克力場景立牌套組（惡魔毛立牌×1、天使帕立牌×1、背景背板×1、底板×1）\n2. 天使與惡魔小吊飾（毛×1、帕×1）\n3. 親簽明信片×1\n4. 電子拍立得×1",
       "descriptionOpen": true,
       "statusLabel": "首賣",
       "highlight": true,
