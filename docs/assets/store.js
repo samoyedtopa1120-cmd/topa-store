@@ -453,6 +453,7 @@
       box.appendChild(field);
     }
     $('questions-section').hidden = !questions.length && !S.note;
+    if (!questions.length) $('questions-title').textContent = '備註'; // 只有備註欄、沒有自訂題目
   })();
   function answer(i) {
     const q = questions[i];

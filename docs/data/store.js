@@ -32,7 +32,10 @@ window.STORE = {
   "agreeText": "同意啦哪次不同意！（已閱讀並接受以上內容）",
   "footer": "謝謝大家的支持！汪汪汪汪汪",
   "questions": [],
-  "note": null,
+  "note": {
+    "label": "想補充的事",
+    "placeholder": "有需要再填就好"
+  },
   "collections": [
     {
       "id": "angel-devil-xmas",
