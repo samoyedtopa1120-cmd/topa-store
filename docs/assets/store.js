@@ -539,12 +539,26 @@
   const hasLimited = collections.some((c) => c.products.some((p) => p.limit));
   async function loadStock() {
     const res = await T.getStock(S.gasUrl, S.id);
-    if (res && res.ok && res.left) Object.assign(left, res.left);
+    if (!res || !res.ok || !res.left) return;
+    if (Object.keys(res.left).every((sku) => left[sku] === res.left[sku])) return; // 沒變就不重畫，避免打斷操作
+    Object.assign(left, res.left);
     refresh();
     if (sheet.open && current && !(document.activeElement && document.activeElement.closest('.sign'))) renderSheetProducts();
   }
   if (S.gasUrl) {
-    if (hasLimited) loadStock().catch(() => {}); // 讀不到就維持顯示設定的限量數字
+    if (hasLimited) {
+      // 開著頁面時每 30 秒更新剩餘數量；分頁在背景時不查，切回來馬上查一次
+      let last = 0;
+      const poll = () => {
+        if (document.hidden || Date.now() - last < 5000) return;
+        last = Date.now();
+        loadStock().catch(() => {}); // 讀不到就維持目前的數字
+      };
+      poll();
+      setInterval(poll, 30000);
+      document.addEventListener('visibilitychange', poll);
+      window.addEventListener('pageshow', (e) => { if (e.persisted) poll(); });
+    }
     else fetch(S.gasUrl, { mode: 'no-cors' }).catch(() => {});
   }
 
