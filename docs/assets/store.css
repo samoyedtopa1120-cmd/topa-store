@@ -126,6 +126,10 @@ body.store::before { display: none; }
 /* ---------- 抖內金額 ---------- */
 /* 底部明細多了抖內會變長，手機上換行顯示，不要截斷金額 */
 .store .checkout .sum .break { white-space: normal; }
+#donation-picks { grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; }
+#donation-picks .chip span { display: flex; justify-content: space-between; align-items: center; text-align: left; }
+#donation-picks .chip small { font-size: 15px; font-weight: 800; }
+@media (min-width: 560px) { #donation-picks { grid-template-columns: 1fr 1fr; } }
 .money-input { position: relative; }
 .money-input span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-weight: 700; color: var(--ink-soft); pointer-events: none; }
 .money-input input { padding-left: 54px; font-weight: 700; }

@@ -32,6 +32,10 @@
     ],
     "agreeText": "同意啦哪次不同意！（已閱讀並接受以上內容）",
     "footer": "謝謝大家的支持！汪汪汪汪汪",
+    "donationPicks": [
+      { "label": "請多帕喝草莓多多", "amount": 15 },
+      { "label": "請多帕喝草莓奶酪", "amount": 99 }
+    ],
     "questions": [],
     "note": { "label": "備註", "placeholder": "有需要再填就好" }
   },

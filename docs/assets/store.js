@@ -407,7 +407,7 @@
     root.style.overflowAnchor = 'none';
     applyShipType();
     if (on) $('items-err').hidden = true;
-    if (document.activeElement === $('donation')) window.scrollBy({ top: top() - before, behavior: 'instant' });
+    if (before > 0 && before < window.innerHeight) window.scrollBy({ top: top() - before, behavior: 'instant' });
     requestAnimationFrame(() => { root.style.overflowAnchor = ''; });
   }
   const shippingFee = (subtotal) => {
@@ -497,7 +497,29 @@
   const donation = () => Number($('donation').value) || 0;
   $('donation').addEventListener('input', (e) => {
     if (e.isComposing) return;
+    clearPicks(); // 自己改金額就以輸入的數字為準
     cleanDonation();
+  });
+  // 快速選項（store.json 的 donationPicks）：點一下加上金額，再點一下扣回來，可以複選
+  const picks = S.donationPicks || [];
+  function clearPicks() {
+    document.querySelectorAll('#donation-picks input').forEach((el) => { el.checked = false; });
+  }
+  $('donation-picks').hidden = !picks.length;
+  picks.forEach((p) => {
+    const label = document.createElement('label');
+    label.className = 'chip';
+    label.innerHTML = '<input type="checkbox" autocomplete="off"><span><b></b><small></small></span>';
+    label.querySelector('b').textContent = p.label;
+    label.querySelector('small').textContent = '+' + p.amount;
+    const box = label.querySelector('input');
+    box.addEventListener('change', () => {
+      const next = donation() + (box.checked ? p.amount : -p.amount);
+      if (next > 999999) { box.checked = false; return; } // 欄位上限 6 位數
+      $('donation').value = next > 0 ? String(next) : '';
+      refresh();
+    });
+    $('donation-picks').appendChild(label);
   });
   $('donation').addEventListener('compositionend', cleanDonation);
   function cleanDonation() {

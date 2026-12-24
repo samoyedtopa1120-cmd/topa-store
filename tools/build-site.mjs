@@ -174,6 +174,7 @@ const store = {
   notes: S.notes || [],
   agreeText: S.agreeText || '我已閱讀並接受以上內容',
   footer: S.footer || '',
+  donationPicks: (S.donationPicks || []).filter((p) => p && p.label && Number.isInteger(p.amount) && p.amount > 0),
   questions: S.questions || [],
   note: S.note || null,
   collections
