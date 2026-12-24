@@ -357,6 +357,7 @@
   // ---------- 運送方式 ----------
   const shipping = S.shipping;
   const freeOver = Number(S.freeShippingOver) || 0;
+  let donateOnly = false; // 沒買周邊、只有抖內：不用寄送，收起取貨欄位
   function currentMethod() {
     const checked = document.querySelector('input[name="pickup"]:checked');
     return shipping.find((m) => checked && m.name === checked.value) || shipping[0] || null;
@@ -381,7 +382,7 @@
     hint += fees.length === 1 ? (fees[0] ? '運費 ' + money(fees[0]) : '免運費') : '運費依取貨方式計算';
     hint += '，整筆訂單只收一次';
     if (freeOver) hint += `；商品滿 ${money(freeOver)} 免運`;
-    $('ship-hint').textContent = hint;
+    $('ship-hint').dataset.text = hint;
     applyShipType();
   })();
   function applyShipType() {
@@ -389,8 +390,25 @@
     const type = m ? m.type : TYPE.CVS;
     document.querySelectorAll('[data-ship]').forEach((el) => {
       const want = el.dataset.ship;
-      el.hidden = want === 'contact' ? type === TYPE.NONE : want !== type;
+      el.hidden = donateOnly || (want === 'contact' ? type === TYPE.NONE : want !== type);
     });
+    $('pickup-field').hidden = donateOnly;
+    $('items-req').hidden = donateOnly;
+    $('ship-title').textContent = donateOnly ? '聯絡方式' : '取貨資訊';
+    $('ship-hint').textContent = donateOnly ? '只抖內不用寄送，不需要填收件資料' : $('ship-hint').dataset.text;
+  }
+  /** 切換「只抖內」：取貨欄位在抖內欄上方，收合時補回捲動位置，畫面才不會跳走 */
+  function setDonateOnly(on) {
+    if (on === donateOnly) return;
+    donateOnly = on;
+    const root = document.documentElement;
+    const top = () => $('donation').getBoundingClientRect().top;
+    const before = top();
+    root.style.overflowAnchor = 'none';
+    applyShipType();
+    if (on) $('items-err').hidden = true;
+    if (document.activeElement === $('donation')) window.scrollBy({ top: top() - before, behavior: 'instant' });
+    requestAnimationFrame(() => { root.style.overflowAnchor = ''; });
   }
   const shippingFee = (subtotal) => {
     const m = currentMethod();
@@ -502,11 +520,12 @@
       subtotal += bySku[sku].p.price * qty[sku];
       count += qty[sku];
     });
+    setDonateOnly(!count && donation() > 0);
     const fee = shippingFee(subtotal);
-    $('total').textContent = money(count ? subtotal + fee + donation() : 0);
+    $('total').textContent = money(count ? subtotal + fee + donation() : donation());
     $('breakdown').textContent = count
       ? `${count} 件商品 ${money(subtotal)} ＋ ${fee ? '運費 ' + money(fee) : '免運'}${donation() ? ' ＋ 抖內 ' + money(donation()) : ''}`
-      : '尚未選擇商品';
+      : donateOnly ? '自由抖內，不收運費' : '尚未選擇商品';
     return count;
   }
   refresh();
@@ -571,9 +590,9 @@
     const noName = Object.keys(qty).map((sku) => bySku[sku]).find((x) => x && signMissing(x.p));
     if (noName) { openSheet(noName.c); flagMissingSign(noName.c); return; }
 
+    const hasItems = refresh() > 0 || donateOnly; // 先更新，才知道哪些欄位要檢查
     const firstBad = Object.keys(rules).filter((id) => !check(id))[0];
     const badQ = questions.map((_, i) => i).filter((i) => !checkQuestion(i))[0];
-    const hasItems = refresh() > 0;
     $('items-err').hidden = hasItems;
     const agreed = $('agree').checked;
     $('agree-box').classList.toggle('invalid', !agreed);

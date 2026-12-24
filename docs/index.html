@@ -48,10 +48,10 @@
       <p class="req-note"><span class="req">*</span> 為必填</p>
 
       <section class="section">
-        <h2><span class="num"></span>選購周邊<span class="req" aria-hidden="true">*</span></h2>
+        <h2><span class="num"></span>選購周邊<span class="req" id="items-req" aria-hidden="true">*</span></h2>
         <p class="hint">點一下周邊選擇規格與數量，選好按「完成」回到這裡</p>
         <div id="collections" class="col-list"></div>
-        <p id="items-err" class="alert" hidden>請至少選擇一項商品</p>
+        <p id="items-err" class="alert" hidden>請至少選擇一項商品，或在「自由加碼」填寫抖內金額</p>
         <div id="cart-box" class="cart-box" hidden>
           <p class="cart-title">已選商品</p>
           <ul id="cart" class="cart"></ul>
@@ -69,9 +69,9 @@
       </section>
 
       <section class="section">
-        <h2><span class="num"></span>取貨資訊</h2>
+        <h2><span class="num"></span><span id="ship-title">取貨資訊</span></h2>
         <p class="hint" id="ship-hint"></p>
-        <div class="field">
+        <div class="field" id="pickup-field">
           <label>取貨方式<span class="req" aria-hidden="true">*</span></label>
           <div class="chips" id="pickup"></div>
         </div>
@@ -126,6 +126,7 @@
             <!-- type=text + inputmode=numeric：手機開數字鍵盤，也不會有滾輪誤改數字的問題 -->
             <input id="donation" name="donation" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" enterkeyhint="done" placeholder="0">
           </div>
+          <span class="sub">沒買周邊也可以只抖內，不收運費</span>
         </div>
       </section>
 

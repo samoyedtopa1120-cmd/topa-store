@@ -127,7 +127,14 @@ function createOrder_(data) {
   var address = clean_(shipping.address, 200);
   var note = cleanMultiline_(data.note, 500);
 
-  var method = c.shipping.filter(function (m) { return m.name === clean_(shipping.method, 40); })[0];
+  // 自由抖內（選填）：不算進商品小計，所以不影響滿額免運
+  var donation = data.donation == null || data.donation === '' ? 0 : Number(data.donation);
+  if (!(donation >= 0 && Math.floor(donation) === donation && donation <= 1e6)) throw userError_('INVALID', '抖內金額請填整數');
+  // 沒買周邊、只有抖內：不用寄送，不收運費，也不需要收件資料
+  var donationOnly = donation > 0 && !(data.items || []).some(function (item) { return item && Number(item.qty); });
+
+  var method = donationOnly ? { name: '無需寄送', type: SHIP_TYPE.NONE, fee: 0 }
+    : c.shipping.filter(function (m) { return m.name === clean_(shipping.method, 40); })[0];
   if (!method) throw userError_('INVALID', '請選擇取貨方式');
   var needContact = method.type !== SHIP_TYPE.NONE;
 
@@ -164,11 +171,8 @@ function createOrder_(data) {
     subtotal += p.price * qty;
     totalQty += qty;
   });
-  if (!totalQty) throw userError_('INVALID', '請至少選擇一項商品');
+  if (!totalQty && !donationOnly) throw userError_('INVALID', '請至少選擇一項商品');
   var shippingFee = c.freeShippingOver && subtotal >= c.freeShippingOver ? 0 : method.fee;
-  // 自由抖內（選填）：不算進商品小計，所以不影響滿額免運
-  var donation = data.donation == null || data.donation === '' ? 0 : Number(data.donation);
-  if (!(donation >= 0 && Math.floor(donation) === donation && donation <= 1e6)) throw userError_('INVALID', '抖內金額請填整數');
   var total = subtotal + shippingFee + donation;
   if (c.paymentMode === 'aio' && total < 1) throw userError_('INVALID', '訂單金額不正確');
 
@@ -199,7 +203,7 @@ function createOrder_(data) {
       '門市名稱': asText_(storeName),
       '門市店號': asText_(storeId),
       '收件地址': asText_(address),
-      '品項明細': asText_(lines.map(function (l) { return l.name + ' x' + l.qty; }).join('\n')),
+      '品項明細': asText_(donationOnly ? '自由抖內' : lines.map(function (l) { return l.name + ' x' + l.qty; }).join('\n')),
       '品項代碼': asText_(lines.map(function (l) { return l.sku + '*' + l.qty; }).join(', ')),
       '總件數': totalQty,
       '商品小計': subtotal,
@@ -479,6 +483,7 @@ function orderStatus_(campaignId, orderNo, token) {
     subtotal: Number(o['商品小計']),
     shippingFee: Number(o['運費']),
     donation: Number(o['抖內金額']) || 0,
+    donationOnly: Number(o['抖內金額']) > 0 && !Number(o['總件數']),
     amount: Number(o['總金額']),
     pickup: String(o['取貨方式']) + (store ? '｜' + store : ''),
     paymentMode: c.paymentMode,

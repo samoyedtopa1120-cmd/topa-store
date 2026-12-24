@@ -104,7 +104,20 @@ assert.equal(status(dn.orderNo, dn.token).donation, 300);
 assert.equal(row(r1.orderNo)['抖內金額'], '');
 assert.equal(createOrder({ ...base, donation: '' }).amount, 2480);
 for (const v of [-100, 1.5, 'abc', 1e9]) assert.equal(createOrder({ ...base, donation: v }).code, 'INVALID', String(v));
-console.log('✓ donation');
+// 只抖內、不買周邊：不收運費、不需要收件資料
+const only = createOrder({ ...base, buyer: { nickname: '小明' }, shipping: {}, items: [], donation: 50 });
+assert.equal(only.ok, true, JSON.stringify(only));
+assert.equal(only.amount, 50);
+assert.equal(only.ecpay.params.ItemName, '抖內 NT$50 x 1');
+o = row(only.orderNo);
+assert.deepEqual([o['品項明細'], o['取貨方式'], o['運費'], o['商品小計'], o['總件數'], o['品項代碼']], ['自由抖內', '無需寄送', 0, 0, 0, '']);
+const os = status(only.orderNo, only.token);
+assert.equal(os.donationOnly, true); assert.equal(os.pickup, '無需寄送');
+assert.equal(status(dn.orderNo, dn.token).donationOnly, false);
+assert.equal(createOrder({ ...base, items: [], donation: 0 }).code, 'INVALID');
+assert.equal(createOrder({ ...base, buyer: { nickname: '' }, items: [], donation: 50 }).code, 'INVALID');
+assert.equal(createOrder({ ...base, buyer: { nickname: '小明' }, donation: 50 }).code, 'INVALID'); // 有買周邊仍要收件資料
+console.log('✓ donation (with items / donation only)');
 
 // 2c. 限量：只有「已付款」會扣剩餘數量，取消 / 退款會加回來
 {

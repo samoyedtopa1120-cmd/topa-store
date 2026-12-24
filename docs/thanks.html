@@ -107,6 +107,8 @@
       if (!donate) card.hidden = false;
       if (donate) {
         showDonate(o);
+      } else if (kind === 'paid' && o.donationOnly) {
+        showCard('paid', '✓', '付款完成，謝謝你的抖內！', '多帕收到你的支持了。');
       } else if (kind === 'paid') {
         showCard('paid', '✓', '付款完成，謝謝支持！', '多帕收到你的訂單了，出貨後會依你選的取貨方式寄送。');
       } else if (kind === 'failed') {
@@ -122,7 +124,7 @@
       $('d-status').textContent = o.status;
       $('d-created').textContent = o.createdAt;
       $('d-items').textContent = o.items;
-      $('d-amount').textContent = `${T.formatNT(o.amount)}（含運費 ${T.formatNT(o.shippingFee)}${o.donation ? '、抖內 ' + T.formatNT(o.donation) : ''}）`;
+      $('d-amount').textContent = o.donationOnly ? T.formatNT(o.amount) : `${T.formatNT(o.amount)}（含運費 ${T.formatNT(o.shippingFee)}${o.donation ? '、抖內 ' + T.formatNT(o.donation) : ''}）`;
       $('d-pickup').textContent = o.pickup;
       $('d-paytype').textContent = o.paymentType || '—';
       $('payinfo').hidden = !(kind === 'pending' && o.paymentInfo);
