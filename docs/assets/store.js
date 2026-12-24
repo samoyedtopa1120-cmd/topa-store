@@ -570,7 +570,9 @@
   // 頁尾：複製直播用剩餘數量頁的網址
   $('live-left').hidden = !hasLimited;
   $('copy-left').addEventListener('click', async () => {
-    const url = new URL('left.html', location.href).href;
+    // 參數全部列出來，使用者直接改網址就好（中文不轉碼，比較好認）
+    const first = collections.flatMap((c) => c.products).find((p) => p.limit);
+    const url = new URL('left.html', location.href).href + `?prefix=剩&suffix=組&size=120&color=2b4c6f&sku=${first.sku}`;
     const btn = $('copy-left');
     try {
       await navigator.clipboard.writeText(url);

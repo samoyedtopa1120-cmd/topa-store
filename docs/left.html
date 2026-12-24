@@ -7,7 +7,7 @@
 <title>剩餘數量</title>
 <!--
   直播用：只顯示限量商品的剩餘數量，背景透明，每 10 秒自動更新。用法見 README「直播用剩餘數量」。
-  可加的參數：size（字級 px）、color（色碼，不用寫 #）、text（文字，{n} 會換成數字）、sku（指定商品）
+  可加的參數：prefix（數字前面的字）、suffix（數字後面的字）、size（字級 px）、color（色碼，不用寫 #）、sku（指定商品）
 -->
 <style>
   html, body { margin: 0; background: transparent; }
@@ -28,7 +28,8 @@
   const S = window.STORE;
   const q = new URLSearchParams(location.search);
   const el = document.getElementById('left');
-  const text = q.get('text') || '{n}';
+  // prefix / suffix：數字前後的字；text：整句自訂，{n} 換成數字
+  const text = q.get('text') || [q.get('prefix'), '{n}', q.get('suffix')].filter(Boolean).join(' ');
   const size = Number(q.get('size'));
   if (size > 0) el.style.fontSize = size + 'px';
   if (/^[0-9a-f]{3,8}$/i.test(q.get('color') || '')) el.style.color = '#' + q.get('color');
