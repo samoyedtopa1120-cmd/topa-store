@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>剩餘數量</title>
+<!--
+  直播用：只顯示限量商品的剩餘數量，背景透明，每 10 秒自動更新。用法見 README「直播用剩餘數量」。
+  可加的參數：size（字級 px）、color（色碼，不用寫 #）、text（文字，{n} 會換成數字）、sku（指定商品）
+-->
+<style>
+  html, body { margin: 0; background: transparent; }
+  #left {
+    display: inline-block; padding: .1em .15em; white-space: nowrap; line-height: 1.1;
+    font: 800 120px/1.1 "Nunito", "PingFang TC", "Microsoft JhengHei", sans-serif; font-variant-numeric: tabular-nums;
+    color: #2b4c6f; -webkit-text-stroke: .12em #fff; paint-order: stroke fill;
+  }
+</style>
+</head>
+<body>
+<div id="left"></div>
+<script src="data/store.js"></script>
+<script src="assets/order-core.js"></script>
+<script>
+(function () {
+  'use strict';
+  const S = window.STORE;
+  const q = new URLSearchParams(location.search);
+  const el = document.getElementById('left');
+  const text = q.get('text') || '{n}';
+  const size = Number(q.get('size'));
+  if (size > 0) el.style.fontSize = size + 'px';
+  if (/^[0-9a-f]{3,8}$/i.test(q.get('color') || '')) el.style.color = '#' + q.get('color');
+
+  // 沒指定商品時，用商店裡第一個限量商品
+  const limited = S.collections.flatMap((c) => c.products).find((p) => p.limit);
+  const sku = q.get('sku') || (limited && limited.sku);
+
+  async function update() {
+    try {
+      const res = await window.TopaOrder.getStock(S.gasUrl, S.id);
+      if (res && res.ok && res.left && sku in res.left) el.textContent = text.replace('{n}', res.left[sku]);
+    } catch (err) { /* 暫時讀不到就保留上一次的數字 */ }
+    setTimeout(update, 10000);
+  }
+  update();
+})();
+</script>
+</body>
+</html>
