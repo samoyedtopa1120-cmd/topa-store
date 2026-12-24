@@ -90,6 +90,12 @@
       b.querySelector('.tag').textContent = tag;
       b.querySelector('.col-price').textContent = priceText(c);
       b.querySelector('.col-when').textContent = when;
+      // 單一限量商品：粉紅標籤寫限量總數，後面只留剩餘數量
+      const lim = st === 'open' && c.products.length === 1 && c.products[0].limit ? c.products[0] : null;
+      if (lim) {
+        b.querySelector('.tag').insertAdjacentHTML('afterend', `<span class="tag tag-limit">限量 ${lim.limit}</span>`);
+        b.querySelector('.col-when').textContent = when.replace(limitText(lim), lim.sku in left ? `剩 ${left[lim.sku]} 組` : '').replace(/^・/, '');
+      }
       b.querySelector('.col-go').textContent = n ? `已選 ${n}` : '選購';
       b.setAttribute('aria-label', `${c.title}，${tag}${n ? `，已選 ${n} 件` : ''}`);
       b.addEventListener('click', (e) => { burst(e.clientX, e.clientY, 8); openSheet(c); });
