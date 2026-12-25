@@ -34,7 +34,8 @@
     "footer": "謝謝大家的支持！汪汪汪汪汪",
     "donationPicks": [
       { "label": "請多帕喝草莓多多", "amount": 12 },
-      { "label": "請多帕喝絲絨草莓奶酪", "amount": 99 }
+      { "label": "請多帕喝絲絨草莓奶酪", "amount": 99 },
+      { "label": "湊整數", "roundTo": 100 }
     ],
     "questions": [],
     "note": { "label": "備註", "placeholder": "選填，或是任何想跟我說的話也可以寫在這邊" }

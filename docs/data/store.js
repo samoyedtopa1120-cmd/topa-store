@@ -39,6 +39,10 @@ window.STORE = {
     {
       "label": "請多帕喝絲絨草莓奶酪",
       "amount": 99
+    },
+    {
+      "label": "湊整數",
+      "roundTo": 100
     }
   ],
   "questions": [],

@@ -130,6 +130,7 @@ body.store::before { display: none; }
 .store .checkout .sum .break { white-space: normal; }
 #donation-picks { grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; }
 #donation-picks .chip span { display: flex; justify-content: space-between; align-items: center; text-align: left; }
+#donation-picks input:disabled + span { opacity: .55; cursor: default; }
 #donation-picks .chip small { font-size: 15px; font-weight: 800; }
 @media (min-width: 560px) { #donation-picks { grid-template-columns: 1fr 1fr; } }
 .money-input { position: relative; }

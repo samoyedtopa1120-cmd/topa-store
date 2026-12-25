@@ -505,7 +505,24 @@
   });
   // 快速選項（store.json 的 donationPicks）：點一下加上金額，再點一下扣回來，可以複選
   const picks = S.donationPicks || [];
+  // 湊整數（roundTo）：把總金額補到下一個整數，商品或其他抖內有變動時自動重算
+  let round = null;  // { to, box, small }
+  let roundAdd = 0;  // 目前抖內金額裡，有多少是湊整數加上去的
+  function applyRound(goods) {
+    if (!round) return;
+    const base = donation() - roundAdd;
+    const rest = (goods + base) % round.to;
+    const need = rest && base + round.to - rest <= 999999 ? round.to - rest : 0;
+    const add = round.box.checked ? need : 0;
+    if (add !== roundAdd) {
+      roundAdd = add;
+      $('donation').value = base + add > 0 ? String(base + add) : '';
+    }
+    round.box.disabled = !need && !round.box.checked;
+    round.small.textContent = need ? '+' + need : goods + base ? '已經是整數' : '選好商品後可用';
+  }
   function clearPicks() {
+    roundAdd = 0;
     document.querySelectorAll('#donation-picks input').forEach((el) => { el.checked = false; });
   }
   $('donation-picks').hidden = !picks.length;
@@ -514,15 +531,20 @@
     label.className = 'chip';
     label.innerHTML = '<input type="checkbox" autocomplete="off"><span><b></b><small></small></span>';
     label.querySelector('b').textContent = p.label;
-    label.querySelector('small').textContent = '+' + p.amount;
     const box = label.querySelector('input');
+    $('donation-picks').appendChild(label);
+    if (p.roundTo) {
+      round = { to: p.roundTo, box, small: label.querySelector('small') };
+      box.addEventListener('change', () => refresh());
+      return;
+    }
+    label.querySelector('small').textContent = '+' + p.amount;
     box.addEventListener('change', () => {
       const next = donation() + (box.checked ? p.amount : -p.amount);
       if (next > 999999) { box.checked = false; return; } // 欄位上限 6 位數
       $('donation').value = next > 0 ? String(next) : '';
       refresh();
     });
-    $('donation-picks').appendChild(label);
   });
   $('donation').addEventListener('compositionend', cleanDonation);
   function cleanDonation() {
@@ -545,6 +567,7 @@
       subtotal += bySku[sku].p.price * qty[sku];
       count += qty[sku];
     });
+    applyRound(count ? subtotal + shippingFee(subtotal) : 0);
     setDonateOnly(!count && donation() > 0);
     const fee = shippingFee(subtotal);
     $('total').textContent = money(count ? subtotal + fee + donation() : donation());
