@@ -33,11 +33,11 @@
     "agreeText": "同意啦哪次不同意！（已閱讀並接受以上內容）",
     "footer": "謝謝大家的支持！汪汪汪汪汪",
     "donationPicks": [
-      { "label": "請多帕喝草莓多多", "amount": 15 },
+      { "label": "請多帕喝草莓多多", "amount": 12 },
       { "label": "請多帕喝絲絨草莓奶酪", "amount": 99 }
     ],
     "questions": [],
-    "note": { "label": "備註", "placeholder": "有需要再填就好" }
+    "note": { "label": "備註", "placeholder": "選填，或是任何想跟我說的話也可以寫在這邊" }
   },
 
   "collections": [
@@ -68,7 +68,7 @@
       "legacyCampaign": { "id": "2026Birthday", "orderPrefix": "TB26" }
     },
     { "myacgGid": 7763595, "title": "二周年：食虫植物贊助", "summary": "食虫植物 cover 贊助回饋周邊",
-      "description": "【食虫植物cover贊助】植物認養活動！\n二週年發佈的新歌，食虫植物的贊助回饋周邊！\n非常謝謝購買者的贊助！\n詳細規則於表單中！" },
+      "description": "【食虫植物cover贊助】植物認養活動！\n二週年發佈的新歌，食虫植物的贊助回饋周邊！\n非常謝謝購買者的贊助！\n詳細規則請參考圖片！" },
     { "myacgGid": 6965939, "title": "《多魚的我們》原創曲應援", "summary": "多魚組合原創曲應援周邊", "thumbnail": "img/duoyu-thumb.jpg" },
     { "myacgGid": 6805893, "title": "FF46 周邊場後通販", "summary": "新刊、資料夾、立牌、紅包袋" },
     { "myacgGid": 6436630, "title": "2025 一周年紀念周邊", "summary": "壓克力裝飾畫、徽章、透卡、杯墊" },

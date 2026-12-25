@@ -34,7 +34,7 @@ window.STORE = {
   "donationPicks": [
     {
       "label": "請多帕喝草莓多多",
-      "amount": 15
+      "amount": 12
     },
     {
       "label": "請多帕喝絲絨草莓奶酪",
@@ -44,7 +44,7 @@ window.STORE = {
   "questions": [],
   "note": {
     "label": "備註",
-    "placeholder": "有需要再填就好"
+    "placeholder": "選填，或是任何想跟我說的話也可以寫在這邊"
   },
   "collections": [
     {
@@ -153,7 +153,7 @@ window.STORE = {
       ],
       "image": "assets/opt/assets__myacg__7763595_1_202611120033306.w1200.jpg",
       "imageAlt": "二周年：食虫植物贊助",
-      "description": "【食虫植物cover贊助】植物認養活動！\n二週年發佈的新歌，食虫植物的贊助回饋周邊！\n非常謝謝購買者的贊助！\n詳細規則於表單中！",
+      "description": "【食虫植物cover贊助】植物認養活動！\n二週年發佈的新歌，食虫植物的贊助回饋周邊！\n非常謝謝購買者的贊助！\n詳細規則請參考圖片！",
       "descriptionOpen": false,
       "statusLabel": "",
       "highlight": false,
