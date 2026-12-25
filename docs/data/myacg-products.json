@@ -1,12 +1,63 @@
 {
-  "crawledAt": "2026-12-03T10:58:29.668Z",
+  "crawledAt": "2026-12-25T16:27:39.227Z",
   "source": "https://www.myacg.com.tw/seller_market.php?seller=552667",
   "seller": {
     "id": "552667",
     "name": "薩摩耶之家"
   },
-  "count": 7,
+  "count": 8,
   "products": [
+    {
+      "gid": "7994014",
+      "url": "https://www.myacg.com.tw/goods_detail.php?gid=7994014",
+      "title": "【毛大福 x 多帕】天使與惡魔的平安夜",
+      "groupId": "0",
+      "seller": {
+        "id": "552667",
+        "name": "薩摩耶之家"
+      },
+      "category": "玩具 > PVC人偶 > 女性人偶 > 其他",
+      "listedAt": "2026-12-26 00:01:07",
+      "lastEditedAt": "2026-12-26 00:20",
+      "publishAmount": 10,
+      "buyRule": "使用超商取貨付款 : 超商未取貨 ≤ 3 次",
+      "pickup": [
+        "7-11取貨付款60元",
+        "7-11取貨60元",
+        "全家 取貨付款60元",
+        "全家 取貨60元"
+      ],
+      "images": [
+        "https://cdn.myacg.com.tw/goods_images/7994014_1_202612260001073.jpg",
+        "https://cdn.myacg.com.tw/goods_images/7994014_2_202612260001083.jpg"
+      ],
+      "image": "https://cdn.myacg.com.tw/goods_images/7994014_1_202612260001073.jpg",
+      "description": "【內容物】\n1. 壓克力場景立牌套組（惡魔毛立牌×1、天使帕立牌×1、背景背板×1、底板×1）\n2. 天使與惡魔小吊飾（毛×1、帕×1）\n3. 親簽明信片×1\n4. 電子拍立得×1\n\n其他購買方式&贊助：https://samoyedtopa1120-cmd.github.io/topa-store/",
+      "variants": [
+        {
+          "gid": "7994014",
+          "name": "",
+          "price": 1250,
+          "stock": 2,
+          "image": null,
+          "imageLocal": null
+        }
+      ],
+      "priceMin": 1250,
+      "priceMax": 1250,
+      "priceRange": "1250",
+      "totalStock": 2,
+      "soldOut": false,
+      "imagesLocal": [
+        "assets/myacg/7994014_1_202612260001073.jpg",
+        "assets/myacg/7994014_2_202612260001083.jpg"
+      ],
+      "imageLocal": "assets/myacg/7994014_1_202612260001073.jpg",
+      "thumbnail": "https://cdn.myacg.com.tw/goods_images/v035_v7985383v100_NqedN_20261226000502.jpg",
+      "thumbnailLocal": "assets/myacg/v035_v7985383v100_NqedN_20261226000502.jpg",
+      "sales": 1,
+      "listPrice": "1250"
+    },
     {
       "gid": "7819462",
       "url": "https://www.myacg.com.tw/goods_detail.php?gid=7819462",

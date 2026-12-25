@@ -43,7 +43,7 @@
 
   "collections": [
     {
-      "id": "angel-devil-xmas",
+      "myacgGid": 7994014,
       "title": "天使與惡魔的平安夜",
       "summary": "限量 12 組大套組",
       "statusLabel": "首賣",
@@ -52,9 +52,9 @@
       "thumbnail": "img/angel-devil-thumb.jpg",
       "description": "（向右滑可以看到商品圖）\n\n內容物\n1. 壓克力場景立牌套組（惡魔毛立牌×1、天使帕立牌×1、背景背板×1、底板×1）\n2. 天使與惡魔小吊飾（毛×1、帕×1）\n3. 親簽明信片×1\n4. 電子拍立得×1",
       "descriptionOpen": true,
-      "products": [
-        { "sku": "XMAS26-SET", "name": "大套組", "desc": "內容物：\n・壓克力場景立牌套組（惡魔毛立牌×1、天使帕立牌×1、背景背板×1、底板×1）\n・天使與惡魔小吊飾（毛×1、帕×1）\n・親簽明信片×1\n・電子拍立得×1", "price": 1224, "badge": "限量", "limit": 12, "sign": true }
-      ]
+      "variants": {
+        "7994014": { "sku": "XMAS26-SET", "name": "大套組", "desc": "內容物：\n・壓克力場景立牌套組（惡魔毛立牌×1、天使帕立牌×1、背景背板×1、底板×1）\n・天使與惡魔小吊飾（毛×1、帕×1）\n・親簽明信片×1\n・電子拍立得×1", "price": 1224, "badge": "限量", "limit": 12, "sign": true, "soldOut": false }
+      }
     },
     {
       "myacgGid": 7819462,

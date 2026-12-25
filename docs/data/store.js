@@ -2,7 +2,7 @@
 window.STORE = {
   "id": "store",
   "title": "多帕周邊",
-  "formVersion": "store@angel-devil-xmas.g7819462.g7763595.g6965939.g6805893.g6436630.g5979743.g5903455",
+  "formVersion": "store@g7994014.g7819462.g7763595.g6965939.g6805893.g6436630.g5979743.g5903455",
   "gasUrl": "https://script.google.com/macros/s/AKfycbwJPXzM3ms6IF6wekTZsuFDMbyCONeg0RHYYXt3z1I1zkJE_P68mFmSCgKziR00hw8V/exec",
   "baseUrl": "https://samoyedtopa1120-cmd.github.io/topa-store",
   "paymentMode": "aio",
@@ -52,7 +52,7 @@ window.STORE = {
   },
   "collections": [
     {
-      "id": "angel-devil-xmas",
+      "id": "g7994014",
       "title": "天使與惡魔的平安夜",
       "summary": "限量 12 組大套組",
       "images": [
@@ -73,7 +73,7 @@ window.STORE = {
       "products": [
         {
           "sku": "XMAS26-SET",
-          "gid": "XMAS26-SET",
+          "gid": "7994014",
           "name": "大套組",
           "desc": "內容物：\n・壓克力場景立牌套組（惡魔毛立牌×1、天使帕立牌×1、背景背板×1、底板×1）\n・天使與惡魔小吊飾（毛×1、帕×1）\n・親簽明信片×1\n・電子拍立得×1",
           "price": 1224,
