@@ -704,7 +704,8 @@
         donation: donation(),
         extra: [
           ...Object.keys(qty).filter((sku) => qty[sku] > 0 && bySku[sku] && bySku[sku].p.sign).map((sku) => ({
-            q: `【${bySku[sku].c.title}】To簽`,
+            // 同一個周邊有多種規格可 To 簽時，加上規格名稱才分得出來
+            q: `【${bySku[sku].c.title}】${bySku[sku].c.products.filter((p) => p.sign).length > 1 ? bySku[sku].p.name + ' ' : ''}To簽`,
             a: signOf(sku).want ? signOf(sku).name.trim() : '不用'
           })),
           ...questions.map((q, i) => ({ q: q.label, a: answer(i) }))

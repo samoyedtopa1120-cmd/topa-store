@@ -177,7 +177,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v7754987v51_NqedN_20261112003502.jpg",
           "soldOut": false,
           "maxQty": 0,
-          "sign": false,
+          "sign": true,
           "limit": 0
         },
         {
@@ -190,7 +190,7 @@ window.STORE = {
           "image": "assets/myacg/v035_v7754987v51_NqedN_20261112003502.jpg",
           "soldOut": false,
           "maxQty": 0,
-          "sign": false,
+          "sign": true,
           "limit": 0
         }
       ],
