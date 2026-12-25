@@ -67,7 +67,8 @@
       },
       "legacyCampaign": { "id": "2026Birthday", "orderPrefix": "TB26" }
     },
-    { "myacgGid": 7763595, "title": "二周年：食虫植物贊助", "summary": "食虫植物 cover 贊助回饋周邊" },
+    { "myacgGid": 7763595, "title": "二周年：食虫植物贊助", "summary": "食虫植物 cover 贊助回饋周邊",
+      "description": "【食虫植物cover贊助】植物認養活動！\n二週年發佈的新歌，食虫植物的贊助回饋周邊！\n非常謝謝購買者的贊助！\n詳細規則於表單中！" },
     { "myacgGid": 6965939, "title": "《多魚的我們》原創曲應援", "summary": "多魚組合原創曲應援周邊", "thumbnail": "img/duoyu-thumb.jpg" },
     { "myacgGid": 6805893, "title": "FF46 周邊場後通販", "summary": "新刊、資料夾、立牌、紅包袋" },
     { "myacgGid": 6436630, "title": "2025 一周年紀念周邊", "summary": "壓克力裝飾畫、徽章、透卡、杯墊" },

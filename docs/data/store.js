@@ -153,7 +153,7 @@ window.STORE = {
       ],
       "image": "assets/opt/assets__myacg__7763595_1_202611120033306.w1200.jpg",
       "imageAlt": "二周年：食虫植物贊助",
-      "description": "【食虫植物cover贊助】植物認養活動！\n二週年發佈的新歌，食虫植物的贊助回饋周邊！\n非常謝謝購買者的贊助！\n詳細規則於表單中！\n\n下單後請填寫表單：https://forms.gle/uzcsUSGCkcg5gVaA6\n\np.s.印刷客製化明信片預購至11/11，若11/11後，則文字採用手寫！",
+      "description": "【食虫植物cover贊助】植物認養活動！\n二週年發佈的新歌，食虫植物的贊助回饋周邊！\n非常謝謝購買者的贊助！\n詳細規則於表單中！",
       "descriptionOpen": false,
       "statusLabel": "",
       "highlight": false,
