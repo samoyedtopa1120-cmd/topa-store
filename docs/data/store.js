@@ -41,7 +41,7 @@ window.STORE = {
       "amount": 99
     },
     {
-      "label": "湊整數",
+      "label": "零錢不用找了!(湊整數)",
       "roundTo": 100
     }
   ],
