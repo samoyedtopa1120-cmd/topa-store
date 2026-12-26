@@ -129,7 +129,7 @@ window.STORE = {
           "name": "防身武器好安心",
           "desc": "雙層印刷厚壓克力磚（15×10×2cm）",
           "price": 650,
-          "badge": "",
+          "badge": "限量",
           "image": "assets/myacg/v035_v7810855v16_NqedN_20261120200501.jpg",
           "soldOut": false,
           "maxQty": 0,

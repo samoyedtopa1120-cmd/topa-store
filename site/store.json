@@ -64,7 +64,7 @@
       "heroImage": "2026Birthday/img/key-visual.jpg",
       "variants": {
         "7819462": { "sku": "BDAY-SET", "name": "生日快樂之我全都要", "desc": "內容物：\n・雙層印刷厚壓克力磚（15×10×2cm）\n・大滑鼠墊（700×400×4mm）\n・親簽明信片", "badge": ["套組", "限量"] },
-        "7819463": { "sku": "ACRYLIC", "name": "防身武器好安心", "desc": "雙層印刷厚壓克力磚（15×10×2cm）" },
+        "7819463": { "sku": "ACRYLIC", "name": "防身武器好安心", "desc": "雙層印刷厚壓克力磚（15×10×2cm）", "badge": "限量" },
         "7819464": { "sku": "MOUSEPAD", "name": "滑鼠也滑狗", "desc": "大滑鼠墊（700×400×4mm）" }
       },
       "legacyCampaign": { "id": "2026Birthday", "orderPrefix": "TB26" }
