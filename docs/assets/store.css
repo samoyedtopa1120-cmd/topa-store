@@ -23,6 +23,14 @@ body.store::before { display: none; }
 }
 .particle { position: fixed; z-index: 100; width: 16px; height: 16px; margin: -8px 0 0 -8px; pointer-events: none; }
 
+/* ---------- 最上面的提示（貨到付款） ---------- */
+.top-note {
+  width: fit-content; max-width: 100%; margin: 16px auto 0; padding: 8px 18px; border-radius: 18px;
+  background: var(--warn-soft); color: var(--warn); font-size: .92rem; font-weight: 700; line-height: 1.6; text-align: center;
+}
+.top-note span { display: inline-block; } /* 手機版在逗號後換行，不拆開詞 */
+.top-note a { color: var(--accent-deep); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+
 /* ---------- 頁首 ---------- */
 .store-hero { text-align: center; padding: 40px 0 8px; }
 .avatar-wrap { position: relative; width: 120px; height: 120px; margin: 0 auto; }
