@@ -311,7 +311,7 @@
         b.className = cls; b.textContent = text;
         el.querySelector('.name').appendChild(b);
       };
-      if (p.badge) badge(p.badge, 'badge');
+      [].concat(p.badge || []).forEach((text) => badge(text, 'badge')); // 一個或多個標籤
       if (isSoldOut(p)) badge('已售完', 'badge badge-out');
       el.querySelector('.desc').textContent = p.desc;
       el.querySelector('.desc').hidden = !p.desc;
