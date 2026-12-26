@@ -140,6 +140,41 @@ console.log('✓ donation (with items / donation only)');
   console.log('✓ limited stock counts paid orders only');
 }
 
+// 2d. 超賣提醒：照常收款，只在超出限量的那筆寫系統備註
+{
+  const cat = clone(CATALOG);
+  cat.campaigns.store.products.push({ sku: 'LAST', name: '最後一組', price: 1000, group: '平安夜', limit: 1 });
+  setCatalog(cat);
+  const order = () => createOrder({ ...base, items: [{ sku: 'LAST', qty: 1 }, { sku: 'ACRYLIC', qty: 1 }] });
+  const pay = (r) => post('ecpayNotify', signed({ MerchantTradeNo: r.orderNo, RtnCode: '1', TradeAmt: String(r.amount), PaymentType: 'Credit_CreditCard' }));
+  const [a, b, late] = [order(), order(), order()]; // 剩 1 組時同時送單
+  pay(a);
+  assert.equal(row(a.orderNo)['狀態'], '已付款');
+  assert.equal(row(a.orderNo)['系統備註'], ''); // 沒超賣不提醒
+  pay(b);
+  assert.equal(row(b.orderNo)['狀態'], '已付款');
+  assert.equal(row(b.orderNo)['系統備註'], '超賣：【平安夜】最後一組 限量 1，含這筆已付款 2（超出 1），請退款或補貨');
+  pay(b); // 綠界重送不會重複寫
+  assert.equal(row(b.orderNo)['系統備註'].match(/超賣/g).length, 1);
+  assert.equal(row(a.orderNo)['系統備註'], '');
+  setCell(b.orderNo, '狀態', '已退款');
+  // 逾期後才付款：保留原本的備註，再加上提醒
+  ctx.updateObject_(orderSheet(), ctx.findRow_(orderSheet(), late.orderNo), { '狀態': '逾期未付', '系統備註': '超過繳費期限仍未付款' });
+  pay(late);
+  assert.equal(row(late.orderNo)['狀態'], '已付款');
+  assert.match(row(late.orderNo)['系統備註'], /^超過繳費期限仍未付款\n超賣：.*已付款 2（超出 1）/);
+  // 檢查超賣時出錯，不影響收款
+  const e = order();
+  const real = ctx.allCampaigns_;
+  const log = console.error;
+  ctx.allCampaigns_ = () => { throw new Error('boom'); };
+  console.error = () => {};
+  try { pay(e); } finally { ctx.allCampaigns_ = real; console.error = log; }
+  assert.equal(row(e.orderNo)['狀態'], '已付款');
+  setCatalog(clone(CATALOG));
+  console.log('✓ oversold orders are paid and flagged');
+}
+
 // 3. 驗證錯誤
 const bad = (patch, code) => {
   const r = createOrder({ ...base, ...patch });

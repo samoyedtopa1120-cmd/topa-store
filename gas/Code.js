@@ -87,19 +87,58 @@ function stockInfo_(id) {
   var cache = CacheService.getScriptCache();
   var sold = JSON.parse(cache.get('sold') || 'null');
   if (!sold) {
-    sold = {};
-    readTable_(sheet_(ORDER_SHEET)).rows.forEach(function (o) {
-      if (o['狀態'] !== STATUS.PAID) return;
-      String(o['品項代碼'] || '').split(',').forEach(function (part) {
-        var m = part.trim().match(/^(.+)\*(\d+)$/);
-        if (m) sold[m[1]] = (sold[m[1]] || 0) + Number(m[2]);
-      });
-    });
+    sold = soldCounts_(sheet_(ORDER_SHEET));
     cache.put('sold', JSON.stringify(sold), 30);
   }
   var left = {};
   limited.forEach(function (p) { left[p.sku] = Math.max(0, p.limit - (sold[p.sku] || 0)); });
   return { ok: true, left: left };
+}
+
+/** 「品項代碼」欄（例：BDAY-SET*1, ACRYLIC*2）轉成 { 商品代碼: 數量 }，累加到 into。 */
+function addItemCounts_(codes, into) {
+  String(codes || '').split(',').forEach(function (part) {
+    var m = part.trim().match(/^(.+)\*(\d+)$/);
+    if (m) into[m[1]] = (into[m[1]] || 0) + Number(m[2]);
+  });
+  return into;
+}
+
+/** 所有「已付款」訂單的各商品數量：{ 商品代碼: 數量 } */
+function soldCounts_(sheet) {
+  var sold = {};
+  readTable_(sheet).rows.forEach(function (o) {
+    if (o['狀態'] === STATUS.PAID) addItemCounts_(o['品項代碼'], sold);
+  });
+  return sold;
+}
+
+/**
+ * 訂單剛改為已付款時檢查限量商品是否超賣，超賣就在這筆的系統備註提醒（不改狀態）。
+ * 呼叫端需持有 ScriptLock，且已先把「已付款」寫入；這裡失敗只記錄，不影響收款。
+ */
+function noteOversold_(sheet, row) {
+  try {
+    var order = readObject_(sheet, row);
+    var items = addItemCounts_(order['品項代碼'], {});
+    if (!Object.keys(items).length) return;
+    var limited = {};
+    allCampaigns_().forEach(function (c) {
+      c.products.forEach(function (p) { if (p.limit > 0 && items[p.sku]) limited[p.sku] = p; });
+    });
+    var skus = Object.keys(limited);
+    if (!skus.length) return;
+    var sold = soldCounts_(sheet);
+    var over = skus.filter(function (sku) { return sold[sku] > limited[sku].limit; }).map(function (sku) {
+      var p = limited[sku];
+      return (p.group ? '【' + p.group + '】' : '') + p.name + ' 限量 ' + p.limit + '，含這筆已付款 ' + sold[sku] + '（超出 ' + (sold[sku] - p.limit) + '）';
+    });
+    if (over.length) {
+      updateObject_(sheet, row, { '系統備註': appendNote_(order, '超賣：' + over.join('、') + '，請退款或補貨') });
+    }
+  } catch (err) {
+    console.error('noteOversold_', err && err.stack || err);
+  }
 }
 
 // ---------------------------------------------------------------- 建立訂單
@@ -334,7 +373,10 @@ function handleEcpayCallback_(kind, params) {
       if (updates) {
         updates['最後更新'] = new Date();
         updateObject_(sheet, row, updates);
-        if (updates['狀態'] === STATUS.PAID) CacheService.getScriptCache().remove('sold');
+        if (updates['狀態'] === STATUS.PAID) {
+          CacheService.getScriptCache().remove('sold');
+          noteOversold_(sheet, row);
+        }
       }
       return { ok: true, redirect: String(order['返回網址'] || '') };
     } finally {
