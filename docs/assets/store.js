@@ -177,24 +177,30 @@
   const songAt = (sku, i) => (songsOf(sku)[i] || '').trim();
   const songsPicked = (sku) => Array.from({ length: qty[sku] || 0 }, (_, i) => songAt(sku, i));
   const songMissing = (p) => p.song && songsPicked(p.sku).some((x) => !x);
-  let songList = null; // null = 讀取中，[] = 讀取失敗
-  const songIds = {}; // 歌名 → YouTube 影片編號，用來顯示縮圖
-  const ytImg = (id, size) => `https://i.ytimg.com/vi/${id}/${size}.jpg`;
-  let thumbSong = ''; // 圓形縮圖隨機選一首，每次開頁面重選；同一次瀏覽不變
-  /** Banner 放所有 Cover（新的在前），圓形縮圖隨機一首：第一張載入成功才換上，失敗就維持原本的圖 */
-  function useCovers(names) {
-    const imgs = names.map((n) => ytImg(songIds[n], 'maxresdefault'));
-    const cover = imgs[0];
+  // songList 每筆：{ name 歌名, big Banner 圖, small 小圖, options 差分 [{ label, type, pic }] }；null = 讀取中，[] = 讀取失敗
+  let songList = null;
+  const picUrl = (u) => (/^(https:\/\/|(assets|img)\/)/.test(u || '') ? u : '');
+  // YouTube 縮圖換成小張的（約 20KB）；其他來源直接用原圖
+  const smallPic = (u) => u.replace(/^(https:\/\/i\.ytimg\.com\/vi\/[\w-]{11}\/)\w+\.jpg$/, '$1mqdefault.jpg');
+  /** 某個商品的選單內容：有差分就列差分（商品的 song 填文字時，只列同一種 type），沒有就列歌名 */
+  const choicesOf = (p) => (songList || []).flatMap((x) => (x.options.length
+    ? x.options.filter((o) => typeof p.song !== 'string' || !o.type || o.type === p.song)
+    : [{ label: x.name, pic: x.small }]));
+  let thumbPic = ''; // 圓形縮圖隨機選一張，每次開頁面重選；同一次瀏覽不變
+  /** Banner 放所有歌曲的圖（新的在前），圓形縮圖隨機一張：第一張載入成功才換上，失敗就維持原本的圖 */
+  function useCovers(list) {
+    const imgs = list.map((x) => x.big);
     const targets = collections.filter((c) => c.coverFromSongs && c.images.join() !== imgs.join());
     if (!targets.length) return;
-    if (!names.includes(thumbSong)) thumbSong = names[Math.floor(Math.random() * names.length)];
+    const pool = list.flatMap((x) => (x.options.length ? x.options.map((o) => o.pic) : [x.small])).filter(Boolean);
+    if (!pool.includes(thumbPic)) thumbPic = pool[Math.floor(Math.random() * pool.length)] || imgs[0];
     const im = new Image();
     im.onload = () => {
-      targets.forEach((c) => { c.images = imgs; c.imageNames = names; c.image = cover; c.thumbnail = ytImg(songIds[thumbSong], 'mqdefault'); });
+      targets.forEach((c) => { c.images = imgs; c.imageNames = list.map((x) => x.name); c.image = imgs[0]; c.thumbnail = thumbPic; });
       renderCollections();
       if (sheet.open && targets.includes(current)) renderGallery(current);
     };
-    im.src = cover;
+    im.src = imgs[0];
   }
   // 「【歌ってみた】歌名 / 原唱 | covered by …」→「歌名 / 原唱」
   const songName = (t) => String(t || '').replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/^\s*【[^】]*】\s*/, '')
@@ -204,15 +210,21 @@
     try {
       const res = await fetch(S.songsUrl, { cache: 'no-cache', signal: AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined });
       if (res.ok) {
-        const covers = (await res.json()).filter((v) => v && v.category === 'cover' && songName(v.title))
-          .sort((a, b) => String(b.published).localeCompare(String(a.published))); // 新的在前
-        const okId = (v) => /^[\w-]{11}$/.test(v.id);
-        covers.filter(okId).reverse().forEach((v) => { songIds[songName(v.title)] = v.id; }); // 同名時用新的
-        list = [...new Set(covers.map((v) => songName(v.title)))];
-        const withPic = list.filter((n) => songIds[n]);
+        const seen = new Set();
+        list = (await res.json()).filter((v) => v && v.category === 'cover' && songName(v.title))
+          .sort((a, b) => String(b.published).localeCompare(String(a.published))) // 新的在前
+          .map((v) => {
+            const name = songName(v.title);
+            const big = picUrl(v.thumbnail);
+            const options = (v.options || []).filter((o) => o && o.code)
+              .map((o) => ({ label: `${o.code}${o.name ? ' ' + o.name : ''}｜${name}`, type: o.type || '', pic: picUrl(o.thumbnail) }));
+            return { name, big, small: smallPic(big), options };
+          })
+          .filter((x) => !seen.has(x.name) && seen.add(x.name)); // 同名時用新的
+        const withPic = list.filter((x) => x.big);
         if (withPic.length) useCovers(withPic);
       }
-    } catch (err) { /* 當作讀取失敗 */ }
+    } catch (err) { list = []; /* 當作讀取失敗 */ }
     if (!list.length && songList && songList.length) return; // 這次讀不到就沿用已經有的歌單
     if (JSON.stringify(list) === JSON.stringify(songList)) return;
     songList = list;
@@ -240,7 +252,7 @@
           input.type = 'text'; input.maxLength = 80; input.placeholder = '歌單讀取失敗，請填寫歌名';
         } else {
           input.add(new Option(songList ? '請選擇歌曲' : '歌單讀取中…', ''));
-          [...new Set([...(songList || []), ...(now ? [now] : [])])].forEach((t) => input.add(new Option(t, t)));
+          [...new Set([...choicesOf(p).map((x) => x.label), ...(now ? [now] : [])])].forEach((t) => input.add(new Option(t, t)));
         }
         input.value = now;
         input.disabled = off || !songList;
@@ -250,9 +262,9 @@
         pic.alt = '';
         pic.onerror = () => { pic.hidden = true; };
         const showPic = () => {
-          const id = songIds[input.value];
-          pic.hidden = !id;
-          if (id) pic.src = ytImg(id, 'mqdefault'); else pic.removeAttribute('src');
+          const hit = choicesOf(p).find((x) => x.label === input.value);
+          pic.hidden = !(hit && hit.pic);
+          if (hit && hit.pic) pic.src = hit.pic; else pic.removeAttribute('src');
         };
         showPic();
         input.addEventListener(typed ? 'input' : 'change', () => {

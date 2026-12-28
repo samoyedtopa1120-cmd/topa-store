@@ -46,6 +46,15 @@ for (const m of S.shipping || []) {
 
 // ---------------------------------------------------------------- 周邊
 
+// 歌單放在自己網站時（相對路徑），順便檢查格式和圖片有沒有缺
+if (S.songsUrl && !/^https:\/\//.test(S.songsUrl)) {
+  try {
+    const pics = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', S.songsUrl), 'utf8'))
+      .flatMap((v) => [v.thumbnail, ...(v.options || []).map((o) => o.thumbnail)]);
+    pics.filter((x) => x && !/^https:/.test(x) && !fs.existsSync(path.join(ROOT, 'docs', x))).forEach((x) => fail(`歌單 ${S.songsUrl} 的圖片不存在：docs/${x}`));
+  } catch (err) { fail(`歌單 ${S.songsUrl} 讀取失敗：${err.message}`); }
+}
+
 const skus = new Map();
 const prefixes = new Set([S.orderPrefix]);
 const collections = [];
@@ -72,7 +81,7 @@ for (const c of config.collections || []) {
     if (!/^[A-Za-z0-9_-]{1,40}$/.test(sku)) fail(`商品代碼「${sku}」只能用英數字、- 或 _`);
     if (o.limit != null && !(Number.isInteger(o.limit) && o.limit > 0)) fail(`${title}「${o.name || v.name}」的 limit 必須是正整數`);
     if (o.delivery != null && !['mail', 'digital'].includes(o.delivery)) fail(`${title}「${o.name || v.name}」的 delivery 只能是 mail 或 digital`);
-    if (o.song && !/^https:\/\//.test(S.songsUrl || '')) fail(`${title}「${o.name || v.name}」設了 song，store.songsUrl 要填 https 網址`);
+    if (o.song && !S.songsUrl) fail(`${title}「${o.name || v.name}」設了 song，要填 store.songsUrl`);
     if (skus.has(sku)) fail(`商品代碼 ${sku} 重複（${skus.get(sku)}、${title}）`);
     skus.set(sku, title);
     const price = o.price != null ? Number(o.price) : Number(v.price);
@@ -88,7 +97,7 @@ for (const c of config.collections || []) {
       soldOut: o.soldOut != null ? !!o.soldOut : !!(S.soldOutWhenMyacgEmpty && v.stock != null && Number(v.stock) === 0),
       maxQty: Number(o.maxQty) || 0,
       sign: typeof o.sign === 'string' ? o.sign : !!o.sign, // 詢問要不要 To 簽；填文字就用來取代題目裡的「明信片」
-      song: !!o.song, // 每張選一首 Cover 歌曲，歌單即時讀取 store.songsUrl
+      song: typeof o.song === 'string' ? o.song : !!o.song, // 每張選一首 Cover 歌曲；填文字 = 只列歌單裡同一種 type 的差分
       delivery: o.delivery || '', // mail = 單買時可用平信 / 掛號；digital = 電子版，不用寄
       limit: Number(o.limit) || 0 // 限量總數，0 = 不限；剩餘數量由後端依「已付款」訂單計算
     });

@@ -101,8 +101,11 @@ site/store.json（手動設定）───────────┤
 - `limit`：限量總數（初始庫存），任何商品都能設；買動漫的商品寫在 `variants` 的規格裡，例如 `"7819463": { "limit": 30 }`。商店頁顯示「限量 12，剩 N」，剩餘 = 限量 − 狀態為「已付款」的訂單數量；改成已取消 / 已退款會自動加回來。頁面開著時每 30 秒自動更新一次。這是前端限制，付款中的訂單不會先保留，最後幾組可能有人同時結帳而超賣；超賣的訂單會在「系統備註」提醒（見第 7 節）。
 
 - `sign`：`true` 時在規格下方詢問「明信片要 To 簽嗎？」，選「要」會滑出名字欄（必填）。結果寫在訂單的「自訂欄位」，例如 `【天使與惡魔的平安夜】To簽：小明` 或 `…To簽：不用`。想換掉題目裡的「明信片」就填文字，例如 `"sign": "拍立得"`。
-- `song`：`true` 時每張都要從下拉選單選一首 Cover 歌曲（買 2 張就有 2 個選單）。歌單即時讀取 `store.songsUrl`（首頁的 `data/videos.json`），只列 `category` 是 `cover` 的影片；讀不到時改成讓客人自己填歌名。結果也寫在「自訂欄位」。選好後選單上方會顯示那首歌的 YouTube 縮圖。
-- `coverFromSongs`：寫在周邊上，`true` 時 Banner 自動放歌單裡所有 Cover 的圖（新的在前，可左右滑動），圓形縮圖每次開頁面隨機選一張；`images` 只在讀不到時使用。
+- `song`：每張都要從下拉選單選一首 Cover 歌曲（買 2 張就有 2 個選單），選好後上方顯示縮圖，結果寫在「自訂欄位」。填 `true` 列出全部；填 `"明信片"` / `"拍立得"` 只列歌單裡同一種 `type` 的差分。
+  - 歌單網址是 `store.songsUrl`，每次打開商店和點開卡片都會重新讀取；讀不到時改成讓客人自己填歌名。
+  - 目前用自己維護的 `data/covers.json`（圖片在 `docs/assets/covers/`）。每首歌的欄位和首頁的 `videos.json` 相同：`id`、`title`、`published`（新的排前面）、`thumbnail`（Banner 圖）、`category`（只列 `cover`），另外多一個可省略的 `options` 放差分：`code` 編號、`name` 說明、`type` 種類、`thumbnail` 小圖。選單顯示「編號 說明｜歌名」。
+  - **切換回 YouTube 同步**：把 `songsUrl` 改成 `https://samoyedtopa1120-cmd.github.io/topa-homepage/data/videos.json` 再執行 `npm run build` 即可，其他都不用改。
+- `coverFromSongs`：寫在周邊上，`true` 時 Banner 自動放歌單裡每首歌的圖（新的在前，可左右滑動），圓形縮圖每次開頁面隨機選一張；`images` 只在讀不到時使用。
 - `delivery`：寄送方式，寫在 `products`（或 `variants`）的規格裡，省略 = 一般周邊，只能超商取貨。
   - `"mail"`：可郵寄的卡片。整單都是卡片時，多了平信 / 掛號可選（改填收件地址）；和一般周邊一起買就只有超商。
   - `"digital"`：電子版。只買電子版時不收運費、不用填收件資料；只要有買電子版，Email 就是必填。

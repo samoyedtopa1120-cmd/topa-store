@@ -59,7 +59,7 @@ window.STORE = {
     }
   ],
   "questions": [],
-  "songsUrl": "https://samoyedtopa1120-cmd.github.io/topa-homepage/data/videos.json",
+  "songsUrl": "data/covers.json",
   "note": {
     "label": "備註",
     "placeholder": "選填，或是任何想跟我說的話也可以寫在這邊"
@@ -135,7 +135,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": "明信片",
-          "song": true,
+          "song": "明信片",
           "delivery": "digital",
           "limit": 0
         },
@@ -150,7 +150,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": "明信片",
-          "song": true,
+          "song": "明信片",
           "delivery": "mail",
           "limit": 0
         },
@@ -165,7 +165,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": "拍立得",
-          "song": true,
+          "song": "拍立得",
           "delivery": "digital",
           "limit": 0
         },
@@ -180,7 +180,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": "拍立得",
-          "song": true,
+          "song": "拍立得",
           "delivery": "mail",
           "limit": 0
         }
