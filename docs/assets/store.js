@@ -192,7 +192,7 @@
     const imgs = list.map((x) => x.big);
     const targets = collections.filter((c) => c.coverFromSongs && c.images.join() !== imgs.join());
     if (!targets.length) return;
-    const pool = list.flatMap((x) => (x.options.length ? x.options.map((o) => o.pic) : [x.small])).filter(Boolean);
+    const pool = list.map((x) => x.small);
     if (!pool.includes(thumbPic)) thumbPic = pool[Math.floor(Math.random() * pool.length)] || imgs[0];
     const im = new Image();
     im.onload = () => {
@@ -217,7 +217,7 @@
             const name = songName(v.title);
             const big = picUrl(v.thumbnail);
             const options = (v.options || []).filter((o) => o && o.code)
-              .map((o) => ({ label: `${o.code}${o.name ? ' ' + o.name : ''}｜${name}`, type: o.type || '', pic: picUrl(o.thumbnail) }));
+              .map((o) => ({ label: `${o.code}${o.name ? ' ' + o.name : ''}｜${name}`, type: o.type || '', pic: picUrl(o.thumbnail) || smallPic(big) })); // 差分沒有自己的圖就用整張樣張
             return { name, big, small: smallPic(big), options };
           })
           .filter((x) => !seen.has(x.name) && seen.add(x.name)); // 同名時用新的

@@ -6,8 +6,8 @@
     "thumbnail": "assets/covers/K.jpg",
     "category": "cover",
     "options": [
-      {"code": "K1", "name": "", "type": "明信片", "thumbnail": "assets/covers/K1.jpg"},
-      {"code": "K2", "name": "", "type": "拍立得", "thumbnail": "assets/covers/K2.jpg"}
+      {"code": "K1", "name": "", "type": "明信片"},
+      {"code": "K2", "name": "", "type": "拍立得"}
     ]
   },
   {
@@ -17,10 +17,10 @@
     "thumbnail": "assets/covers/C.jpg",
     "category": "cover",
     "options": [
-      {"code": "C1", "name": "切~", "type": "明信片", "thumbnail": "assets/covers/C1.jpg"},
-      {"code": "C2", "name": "拿櫻桃", "type": "明信片", "thumbnail": "assets/covers/C2.jpg"},
-      {"code": "C3", "name": "微笑", "type": "拍立得", "thumbnail": "assets/covers/C3.jpg"},
-      {"code": "C4", "name": "張口", "type": "拍立得", "thumbnail": "assets/covers/C4.jpg"}
+      {"code": "C1", "name": "切~", "type": "明信片"},
+      {"code": "C2", "name": "拿櫻桃", "type": "明信片"},
+      {"code": "C3", "name": "微笑", "type": "拍立得"},
+      {"code": "C4", "name": "張口", "type": "拍立得"}
     ]
   },
   {
@@ -30,8 +30,8 @@
     "thumbnail": "assets/covers/P.jpg",
     "category": "cover",
     "options": [
-      {"code": "P1", "name": "", "type": "明信片", "thumbnail": "assets/covers/P1.jpg"},
-      {"code": "P2", "name": "", "type": "拍立得", "thumbnail": "assets/covers/P2.jpg"}
+      {"code": "P1", "name": "", "type": "明信片"},
+      {"code": "P2", "name": "", "type": "拍立得"}
     ]
   },
   {
@@ -41,12 +41,12 @@
     "thumbnail": "assets/covers/H.jpg",
     "category": "cover",
     "options": [
-      {"code": "H1", "name": "主視覺", "type": "明信片", "thumbnail": "assets/covers/H1.jpg"},
-      {"code": "H2", "name": "閉眼", "type": "明信片", "thumbnail": "assets/covers/H2.jpg"},
-      {"code": "H3", "name": "微笑", "type": "明信片", "thumbnail": "assets/covers/H3.jpg"},
-      {"code": "H4", "name": "主視覺", "type": "拍立得", "thumbnail": "assets/covers/H4.jpg"},
-      {"code": "H5", "name": "閉眼", "type": "拍立得", "thumbnail": "assets/covers/H5.jpg"},
-      {"code": "H6", "name": "微笑", "type": "拍立得", "thumbnail": "assets/covers/H6.jpg"}
+      {"code": "H1", "name": "主視覺", "type": "明信片"},
+      {"code": "H2", "name": "閉眼", "type": "明信片"},
+      {"code": "H3", "name": "微笑", "type": "明信片"},
+      {"code": "H4", "name": "主視覺", "type": "拍立得"},
+      {"code": "H5", "name": "閉眼", "type": "拍立得"},
+      {"code": "H6", "name": "微笑", "type": "拍立得"}
     ]
   },
   {
@@ -56,12 +56,12 @@
     "thumbnail": "assets/covers/B.jpg",
     "category": "cover",
     "options": [
-      {"code": "B1", "name": "主視覺", "type": "明信片", "thumbnail": "assets/covers/B1.jpg"},
-      {"code": "B2", "name": "閉口睜眼", "type": "明信片", "thumbnail": "assets/covers/B2.jpg"},
-      {"code": "B3", "name": "閉眼", "type": "明信片", "thumbnail": "assets/covers/B3.jpg"},
-      {"code": "B4", "name": "睜眼", "type": "拍立得", "thumbnail": "assets/covers/B4.jpg"},
-      {"code": "B5", "name": "閉眼", "type": "拍立得", "thumbnail": "assets/covers/B5.jpg"},
-      {"code": "B6", "name": "閉眼", "type": "拍立得", "thumbnail": "assets/covers/B6.jpg"}
+      {"code": "B1", "name": "主視覺", "type": "明信片"},
+      {"code": "B2", "name": "閉口睜眼", "type": "明信片"},
+      {"code": "B3", "name": "閉眼", "type": "明信片"},
+      {"code": "B4", "name": "睜眼", "type": "拍立得"},
+      {"code": "B5", "name": "閉眼", "type": "拍立得"},
+      {"code": "B6", "name": "閉眼", "type": "拍立得"}
     ]
   }
 ]
