@@ -208,3 +208,5 @@ footer a, #copy-left { color: var(--accent); font-weight: 700; text-decoration: 
 .songs .field + .field { margin-top: 12px; }
 .songs select { text-overflow: ellipsis; }
 .song-pic { display: block; width: 100%; max-width: 320px; aspect-ratio: 16 / 9; object-fit: cover; margin: 0 auto 8px; border-radius: 12px; background: var(--accent-soft); }
+/* Banner 裡的 Cover 圖：還沒載入時先保留 16:9 的位置 */
+.gallery-slide img.is-cover { width: 100%; aspect-ratio: 16 / 9; }

@@ -62,7 +62,7 @@
   const preloaded = new Set();
   function preload(c, all) {
     const imgs = (c.images && c.images.length ? c.images : [c.image]).filter(Boolean);
-    (all ? imgs : imgs.slice(0, 1)).forEach((src) => {
+    (all && !c.imageNames ? imgs : imgs.slice(0, 1)).forEach((src) => {
       if (preloaded.has(src)) return;
       preloaded.add(src);
       const im = new Image();
@@ -180,14 +180,15 @@
   let songList = null; // null = 讀取中，[] = 讀取失敗
   const songIds = {}; // 歌名 → YouTube 影片編號，用來顯示縮圖
   const ytImg = (id, size) => `https://i.ytimg.com/vi/${id}/${size}.jpg`;
-  /** 封面固定用最新的 Cover：圖片載入成功才換上，失敗就維持原本的圖 */
-  function useCover(id) {
-    const cover = ytImg(id, 'maxresdefault');
-    const targets = collections.filter((c) => c.coverFromSongs && c.images[0] !== cover);
+  /** Banner 放所有 Cover（新的在前），縮圖用最新的：第一張載入成功才換上，失敗就維持原本的圖 */
+  function useCovers(names) {
+    const imgs = names.map((n) => ytImg(songIds[n], 'maxresdefault'));
+    const cover = imgs[0];
+    const targets = collections.filter((c) => c.coverFromSongs && c.images.join() !== imgs.join());
     if (!targets.length) return;
     const im = new Image();
     im.onload = () => {
-      targets.forEach((c) => { c.images = [cover]; c.image = cover; c.thumbnail = ytImg(id, 'mqdefault'); });
+      targets.forEach((c) => { c.images = imgs; c.imageNames = names; c.image = cover; c.thumbnail = ytImg(songIds[names[0]], 'mqdefault'); });
       renderCollections();
       if (sheet.open && targets.includes(current)) renderGallery(current);
     };
@@ -204,9 +205,10 @@
         const covers = (await res.json()).filter((v) => v && v.category === 'cover' && songName(v.title))
           .sort((a, b) => String(b.published).localeCompare(String(a.published))); // 新的在前
         const okId = (v) => /^[\w-]{11}$/.test(v.id);
-        covers.filter(okId).forEach((v) => { songIds[songName(v.title)] = v.id; });
+        covers.filter(okId).reverse().forEach((v) => { songIds[songName(v.title)] = v.id; }); // 同名時用新的
         list = [...new Set(covers.map((v) => songName(v.title)))];
-        if (covers.length && okId(covers[0])) useCover(covers[0].id);
+        const withPic = list.filter((n) => songIds[n]);
+        if (withPic.length) useCovers(withPic);
       }
     } catch (err) { /* 當作讀取失敗 */ }
     if (!list.length && songList && songList.length) return; // 這次讀不到就沿用已經有的歌單
@@ -314,8 +316,12 @@
       const slide = document.createElement('div');
       slide.className = 'gallery-slide';
       const img = document.createElement('img');
-      img.src = imgSrc(src);
-      img.alt = `${c.imageAlt || c.title}（${i + 1}/${imgs.length}）`;
+      // Cover 圖很多張：只先載入第一張，其他滑到附近才載入（見 markDot）
+      if (c.imageNames) {
+        img.className = 'is-cover';
+        if (i) img.dataset.src = src; else img.src = src;
+      } else img.src = imgSrc(src);
+      img.alt = `${c.imageNames ? c.imageNames[i] : c.imageAlt || c.title}（${i + 1}/${imgs.length}）`;
       img.loading = 'eager';
       if (!i) img.fetchPriority = 'high';
       img.draggable = false; // 避免拖曳時拖出圖片
@@ -344,6 +350,12 @@
   function markDot() {
     const i = slideIndex();
     [...$('gallery-dots').children].forEach((d, k) => d.classList.toggle('on', k === i));
+    // 載入目前這張和左右各一張（頭尾相接，按「上一張」會到最後一張）
+    const pics = track.querySelectorAll('img');
+    [i - 1, i, i + 1].forEach((k) => {
+      const im = pics[(k + pics.length) % pics.length];
+      if (im && im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; }
+    });
   }
   track.addEventListener('scroll', () => requestAnimationFrame(markDot), { passive: true });
 
