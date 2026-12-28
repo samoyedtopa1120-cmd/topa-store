@@ -180,15 +180,17 @@
   let songList = null; // null = 讀取中，[] = 讀取失敗
   const songIds = {}; // 歌名 → YouTube 影片編號，用來顯示縮圖
   const ytImg = (id, size) => `https://i.ytimg.com/vi/${id}/${size}.jpg`;
-  /** Banner 放所有 Cover（新的在前），縮圖用最新的：第一張載入成功才換上，失敗就維持原本的圖 */
+  let thumbSong = ''; // 圓形縮圖隨機選一首，每次開頁面重選；同一次瀏覽不變
+  /** Banner 放所有 Cover（新的在前），圓形縮圖隨機一首：第一張載入成功才換上，失敗就維持原本的圖 */
   function useCovers(names) {
     const imgs = names.map((n) => ytImg(songIds[n], 'maxresdefault'));
     const cover = imgs[0];
     const targets = collections.filter((c) => c.coverFromSongs && c.images.join() !== imgs.join());
     if (!targets.length) return;
+    if (!names.includes(thumbSong)) thumbSong = names[Math.floor(Math.random() * names.length)];
     const im = new Image();
     im.onload = () => {
-      targets.forEach((c) => { c.images = imgs; c.imageNames = names; c.image = cover; c.thumbnail = ytImg(songIds[names[0]], 'mqdefault'); });
+      targets.forEach((c) => { c.images = imgs; c.imageNames = names; c.image = cover; c.thumbnail = ytImg(songIds[thumbSong], 'mqdefault'); });
       renderCollections();
       if (sheet.open && targets.includes(current)) renderGallery(current);
     };
