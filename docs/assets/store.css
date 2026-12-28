@@ -202,3 +202,8 @@ footer a, #copy-left { color: var(--accent); font-weight: 700; text-decoration: 
 .sheet-inner { --tint: #e3f5ea; --accent-c: #2f8a57; }
 .sheet-inner.is-soon { --tint: #dcefff; --accent-c: #287bb9; }
 .sheet-inner.is-closed, .sheet-inner.is-soldout { --tint: #eaf0f4; --accent-c: #6f8796; }
+
+/* ---------- Cover 歌曲選單 ---------- */
+.songs .field { margin: 0; }
+.songs .field + .field { margin-top: 12px; }
+.songs select { text-overflow: ellipsis; }

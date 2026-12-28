@@ -72,6 +72,7 @@ for (const c of config.collections || []) {
     if (!/^[A-Za-z0-9_-]{1,40}$/.test(sku)) fail(`商品代碼「${sku}」只能用英數字、- 或 _`);
     if (o.limit != null && !(Number.isInteger(o.limit) && o.limit > 0)) fail(`${title}「${o.name || v.name}」的 limit 必須是正整數`);
     if (o.delivery != null && !['mail', 'digital'].includes(o.delivery)) fail(`${title}「${o.name || v.name}」的 delivery 只能是 mail 或 digital`);
+    if (o.song && !/^https:\/\//.test(S.songsUrl || '')) fail(`${title}「${o.name || v.name}」設了 song，store.songsUrl 要填 https 網址`);
     if (skus.has(sku)) fail(`商品代碼 ${sku} 重複（${skus.get(sku)}、${title}）`);
     skus.set(sku, title);
     const price = o.price != null ? Number(o.price) : Number(v.price);
@@ -87,6 +88,7 @@ for (const c of config.collections || []) {
       soldOut: o.soldOut != null ? !!o.soldOut : !!(S.soldOutWhenMyacgEmpty && v.stock != null && Number(v.stock) === 0),
       maxQty: Number(o.maxQty) || 0,
       sign: typeof o.sign === 'string' ? o.sign : !!o.sign, // 詢問要不要 To 簽；填文字就用來取代題目裡的「明信片」
+      song: !!o.song, // 每張選一首 Cover 歌曲，歌單即時讀取 store.songsUrl
       delivery: o.delivery || '', // mail = 單買時可用平信 / 掛號；digital = 電子版，不用寄
       limit: Number(o.limit) || 0 // 限量總數，0 = 不限；剩餘數量由後端依「已付款」訂單計算
     });
@@ -179,6 +181,7 @@ const store = {
   footer: S.footer || '',
   donationPicks: (S.donationPicks || []).filter((p) => p && p.label && [p.amount, p.roundTo].some((n) => Number.isInteger(n) && n > 0)),
   questions: S.questions || [],
+  songsUrl: S.songsUrl || '',
   note: S.note || null,
   collections
 };

@@ -120,6 +120,7 @@
         '<button type="button" data-act="edit">修改</button><button type="button" data-act="del">移除</button>';
       li.querySelector('.c-name span').textContent = `${p.name} × ${qty[sku]}`;
       li.querySelector('small').textContent = c.title +
+        (p.song ? '・' + songsPicked(sku).map((x) => x || '（還沒選歌曲）').join('、') : '') +
         (p.sign && signOf(sku).want ? `・To 簽：${signOf(sku).name.trim() || '（還沒填名字）'}` : '');
       li.querySelector('.c-amt').textContent = money(p.price * qty[sku]);
       li.querySelector('[data-act="edit"]').addEventListener('click', () => openSheet(c));
@@ -169,11 +170,75 @@
     sync();
     return el;
   }
-  /** 選了要 To 簽但沒填名字：標紅並捲到欄位，回傳 true 表示有缺 */
-  function flagMissingSign(c) {
-    const p = c.products.find(signMissing);
+  // ---------- Cover 歌曲（商品設定 song: true） ----------
+  // songs[sku] = 每張各選的歌名；歌單即時讀取 store.songsUrl，讀不到時改成自己填歌名
+  const songs = {};
+  const songsOf = (sku) => songs[sku] || (songs[sku] = []);
+  const songAt = (sku, i) => (songsOf(sku)[i] || '').trim();
+  const songsPicked = (sku) => Array.from({ length: qty[sku] || 0 }, (_, i) => songAt(sku, i));
+  const songMissing = (p) => p.song && songsPicked(p.sku).some((x) => !x);
+  let songList = null; // null = 讀取中，[] = 讀取失敗
+  // 「【歌ってみた】歌名 / 原唱 | covered by …」→「歌名 / 原唱」
+  const songName = (t) => String(t || '').replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/^\s*【[^】]*】\s*/, '')
+    .replace(/\s*[|｜]?\s*covered by.*$/i, '').replace(/\s*\/\s*/g, ' / ').trim();
+  async function loadSongs() {
+    let list = [];
+    try {
+      const res = await fetch(S.songsUrl, { cache: 'no-cache', signal: AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined });
+      if (res.ok) list = [...new Set((await res.json()).filter((v) => v && v.category === 'cover').map((v) => songName(v.title)).filter(Boolean))];
+    } catch (err) { /* 當作讀取失敗 */ }
+    if (!list.length && songList && songList.length) return; // 這次讀不到就沿用已經有的歌單
+    if (JSON.stringify(list) === JSON.stringify(songList)) return;
+    songList = list;
+    document.querySelectorAll('#sheet-products .product').forEach((el) => el._songs && el._songs(true));
+  }
+  /** 買幾張就有幾個選單（至少顯示一個） */
+  function renderSongs(p, off) {
+    const el = document.createElement('div');
+    el.className = 'sign songs';
+    const draw = (force) => {
+      const n = Math.max(1, qty[p.sku] || 0);
+      if (!force && el.children.length === n) return;
+      if (force) el.innerHTML = '';
+      while (el.children.length > n) el.lastChild.remove();
+      for (let i = el.children.length; i < n; i++) {
+        const field = document.createElement('div');
+        field.className = 'field';
+        field.innerHTML = '<label></label><span class="err">請選擇 Cover 歌曲</span>';
+        const typed = songList && !songList.length;
+        const input = document.createElement(typed ? 'input' : 'select');
+        input.id = `song-${p.sku}-${i}`;
+        field.querySelector('label').htmlFor = input.id;
+        const now = songAt(p.sku, i);
+        if (typed) {
+          input.type = 'text'; input.maxLength = 80; input.placeholder = '歌單讀取失敗，請填寫歌名';
+        } else {
+          input.add(new Option(songList ? '請選擇歌曲' : '歌單讀取中…', ''));
+          [...new Set([...(songList || []), ...(now ? [now] : [])])].forEach((t) => input.add(new Option(t, t)));
+        }
+        input.value = now;
+        input.disabled = off || !songList;
+        input.addEventListener(typed ? 'input' : 'change', () => {
+          songsOf(p.sku)[i] = input.value;
+          if (input.value.trim()) field.classList.remove('invalid');
+        });
+        field.insertBefore(input, field.querySelector('.err'));
+        el.appendChild(field);
+      }
+      [...el.children].forEach((f, i) => {
+        f.querySelector('label').innerHTML = `${n > 1 ? `第 ${i + 1} 張的 ` : ''}Cover 歌曲<span class="req" aria-hidden="true">*</span>`;
+      });
+    };
+    draw(true);
+    return [el, draw];
+  }
+
+  /** 還沒選歌曲，或要 To 簽但沒填名字：標紅並捲到欄位，回傳 true 表示有缺 */
+  const optMissing = (p) => songMissing(p) || signMissing(p);
+  function flagMissing(c) {
+    const p = c.products.find(optMissing);
     if (!p) return false;
-    const input = $('sign-' + p.sku);
+    const input = $(songMissing(p) ? `song-${p.sku}-${songsPicked(p.sku).findIndex((x) => !x)}` : 'sign-' + p.sku);
     input.closest('.field').classList.add('invalid');
     input.scrollIntoView({ behavior: 'smooth', block: 'center' });
     input.focus({ preventScroll: true });
@@ -185,6 +250,7 @@
   let current = null;
   function openSheet(c) {
     current = c;
+    if (c.products.some((p) => p.song)) loadSongs(); // 每次打開都重新讀歌單
     const st = stateOf(c);
     const [tag, when] = stateLabel(c);
     renderGallery(c);
@@ -278,7 +344,7 @@
   $('gallery-prev').addEventListener('click', () => goTo(slideIndex() - 1));
   $('gallery-next').addEventListener('click', () => goTo(slideIndex() + 1));
   sheet.addEventListener('keydown', (e) => {
-    if (e.target.closest('input, textarea')) return;
+    if (e.target.closest('input, textarea, select')) return;
     if (e.key === 'ArrowLeft') goTo(slideIndex() - 1);
     if (e.key === 'ArrowRight') goTo(slideIndex() + 1);
   });
@@ -327,6 +393,7 @@
         minus.disabled = n === 0;
         plus.disabled = off || n >= limitOf(p) || (S.maxTotal > 0 && totalQty() >= S.maxTotal);
         el.classList.toggle('picked', n > 0);
+        if (el._songs) el._songs();
       };
       [minus, plus].forEach((btn) => btn.addEventListener('click', () => {
         const d = Number(btn.dataset.d);
@@ -336,6 +403,11 @@
         box.querySelectorAll('.product').forEach((x) => x._sync && x._sync());
         updateSheetSum();
       }));
+      if (p.song) {
+        const [box2, draw] = renderSongs(p, off);
+        el.appendChild(box2);
+        el._songs = draw;
+      }
       if (p.sign) el.appendChild(renderSign(p, off));
       el._sync = sync;
       sync();
@@ -350,7 +422,7 @@
     $('sheet-sum').innerHTML = n ? `這個周邊已選 ${n} 件　<b>${esc(money(sub))}</b>` : '還沒有選擇';
     $('sheet-done').textContent = n ? '完成，回到結帳' : '關閉';
   }
-  $('sheet-done').addEventListener('click', () => { if (!flagMissingSign(current)) closeSheet(); });
+  $('sheet-done').addEventListener('click', () => { if (!flagMissing(current)) closeSheet(); });
   $('sheet-close').addEventListener('click', closeSheet);
   sheet.addEventListener('click', (e) => { if (e.target === sheet) closeSheet(); }); // 點背景關閉
   sheet.addEventListener('close', () => {
@@ -609,6 +681,7 @@
     return count;
   }
   refresh();
+  if (collections.some((c) => c.products.some((p) => p.song))) loadSongs(); // 先讀好歌單
 
   // 頁面閒下來後，先載入每個周邊圖庫的第一張（壓縮版每張約 100～200KB）
   const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1200));
@@ -696,8 +769,8 @@
       return showError(`「${expired.map((c) => c.title).join('、')}」已無法購買，請在「已選商品」移除後再送出`, $('cart-box'));
     }
 
-    const noName = Object.keys(qty).map((sku) => bySku[sku]).find((x) => x && signMissing(x.p));
-    if (noName) { openSheet(noName.c); flagMissingSign(noName.c); return; }
+    const noName = Object.keys(qty).map((sku) => bySku[sku]).find((x) => x && optMissing(x.p));
+    if (noName) { openSheet(noName.c); flagMissing(noName.c); return; }
 
     const hasItems = refresh() > 0 || shipMode === 'donate'; // 先更新，才知道哪些欄位要檢查
     const firstBad = Object.keys(rules).filter((id) => !check(id))[0];
@@ -735,6 +808,10 @@
         items: Object.keys(qty).filter((sku) => qty[sku] > 0 && bySku[sku]).map((sku) => ({ sku, qty: qty[sku] })),
         donation: donation(),
         extra: [
+          ...Object.keys(qty).filter((sku) => qty[sku] > 0 && bySku[sku] && bySku[sku].p.song).map((sku) => ({
+            q: `【${bySku[sku].c.title}】${bySku[sku].p.name} 歌曲`,
+            a: songsPicked(sku).map((x, i, all) => (all.length > 1 ? `(${i + 1}) ` : '') + x).join('　')
+          })),
           ...Object.keys(qty).filter((sku) => qty[sku] > 0 && bySku[sku] && bySku[sku].p.sign).map((sku) => ({
             // 同一個周邊有多種規格可 To 簽時，加上規格名稱才分得出來
             q: `【${bySku[sku].c.title}】${bySku[sku].c.products.filter((p) => p.sign).length > 1 ? bySku[sku].p.name + ' ' : ''}To簽`,

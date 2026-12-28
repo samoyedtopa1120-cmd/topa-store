@@ -41,6 +41,7 @@
       { "label": "零錢不用找了!(湊整數)", "roundTo": 100 }
     ],
     "questions": [],
+    "songsUrl": "https://samoyedtopa1120-cmd.github.io/topa-homepage/data/videos.json",
     "note": { "label": "備註", "placeholder": "選填，或是任何想跟我說的話也可以寫在這邊" }
   },
 
@@ -68,10 +69,10 @@
       "description": "・電子版：NT$250／張，以 Email 寄送，不收運費\n・實體版：NT$350／張，單買可選平信（不另收費）、掛號（+NT$28）或超商店到店\n・和其他周邊一起購買時，實體版會跟周邊一起寄到超商",
       "descriptionOpen": true,
       "products": [
-        { "sku": "CARD-POST-D", "name": "親簽明信片（電子版）", "desc": "以 Email 寄送", "price": 250, "delivery": "digital", "sign": "明信片" },
-        { "sku": "CARD-POST-P", "name": "親簽明信片（實體版）", "desc": "平信寄送，可改掛號或超商", "price": 350, "delivery": "mail", "sign": "明信片" },
-        { "sku": "CARD-POLA-D", "name": "親簽拍立得（電子版）", "desc": "以 Email 寄送", "price": 250, "delivery": "digital", "sign": "拍立得" },
-        { "sku": "CARD-POLA-P", "name": "親簽拍立得（實體版）", "desc": "平信寄送，可改掛號或超商", "price": 350, "delivery": "mail", "sign": "拍立得" }
+        { "sku": "CARD-POST-D", "name": "親簽明信片（電子版）", "desc": "以 Email 寄送", "price": 250, "delivery": "digital", "song": true, "sign": "明信片" },
+        { "sku": "CARD-POST-P", "name": "親簽明信片（實體版）", "desc": "平信寄送，可改掛號或超商", "price": 350, "delivery": "mail", "song": true, "sign": "明信片" },
+        { "sku": "CARD-POLA-D", "name": "親簽拍立得（電子版）", "desc": "以 Email 寄送", "price": 250, "delivery": "digital", "song": true, "sign": "拍立得" },
+        { "sku": "CARD-POLA-P", "name": "親簽拍立得（實體版）", "desc": "平信寄送，可改掛號或超商", "price": 350, "delivery": "mail", "song": true, "sign": "拍立得" }
       ]
     },
     {
