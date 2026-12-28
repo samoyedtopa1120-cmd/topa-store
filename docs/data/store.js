@@ -115,7 +115,7 @@ window.STORE = {
       "imageAlt": "曲繪親簽明信片/拍立得",
       "description": "・電子版：NT$250／張，以 Email 寄送，不收運費\n・實體版：NT$350／張，單買可選平信（不另收費）、掛號（+NT$28）或超商店到店\n・和其他周邊一起購買時，實體版會跟周邊一起寄到超商",
       "descriptionOpen": true,
-      "statusLabel": "通販中",
+      "statusLabel": "常駐活動",
       "highlight": false,
       "coverFromSongs": true,
       "opens": "",
