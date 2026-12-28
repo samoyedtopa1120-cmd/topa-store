@@ -172,14 +172,26 @@ function createOrder_(data) {
   // 沒買周邊、只有抖內：不用寄送，不收運費，也不需要收件資料
   var donationOnly = donation > 0 && !(data.items || []).some(function (item) { return item && Number(item.qty); });
 
+  // 商品的 delivery：digital = 電子版（不用寄、需要 Email）；mail = 單買時可用平信 / 掛號；空白 = 一般周邊
+  var products = readProducts_(c).bySku;
+  var kinds = (data.items || []).filter(function (item) { return item && Number(item.qty); })
+    .map(function (item) { return (products[String(item.sku)] || {}).delivery || ''; });
+  var hasDigital = kinds.indexOf('digital') >= 0;
+  var digitalOnly = hasDigital && kinds.every(function (k) { return k === 'digital'; });
+
   var method = donationOnly ? { name: '無需寄送', type: SHIP_TYPE.NONE, fee: 0 }
+    : digitalOnly ? { name: '電子版（Email 寄送）', type: SHIP_TYPE.NONE, fee: 0 }
     : c.shipping.filter(function (m) { return m.name === clean_(shipping.method, 40); })[0];
   if (!method) throw userError_('INVALID', '請選擇取貨方式');
+  if (method.mailOnly && kinds.indexOf('') >= 0) {
+    throw userError_('INVALID', '「' + method.name + '」只適用於單買明信片／拍立得，請改選超商取貨');
+  }
   var needContact = method.type !== SHIP_TYPE.NONE;
 
   if (!nickname) throw userError_('INVALID', '請填寫你是誰（暱稱 / ID）');
   if (needContact && !name) throw userError_('INVALID', '請填寫收件人本名');
   if ((needContact || phone) && !/^09\d{8}$/.test(phone)) throw userError_('INVALID', '手機號碼格式不正確（例：0912345678）');
+  if (hasDigital && !email) throw userError_('INVALID', '電子版會寄到 Email，請填寫 Email');
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw userError_('INVALID', 'Email 格式不正確');
   if (method.type === SHIP_TYPE.CVS) {
     if (!storeName) throw userError_('INVALID', '請填寫取貨門市名稱');
@@ -195,7 +207,6 @@ function createOrder_(data) {
   }
   if (data.agree !== true) throw userError_('INVALID', '請先同意預購須知');
 
-  var products = readProducts_(c).bySku;
   var lines = [];
   var subtotal = 0;
   var totalQty = 0;

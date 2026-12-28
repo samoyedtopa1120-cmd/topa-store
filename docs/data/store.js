@@ -2,7 +2,7 @@
 window.STORE = {
   "id": "store",
   "title": "多帕周邊",
-  "formVersion": "store@g7994014.g7819462.g7763595.g6965939.g6805893.g6436630.g5979743.g5903455",
+  "formVersion": "store@g7994014.song-art-cards.g7819462.g7763595.g6965939.g6805893.g6436630.g5979743.g5903455",
   "gasUrl": "https://script.google.com/macros/s/AKfycbwJPXzM3ms6IF6wekTZsuFDMbyCONeg0RHYYXt3z1I1zkJE_P68mFmSCgKziR00hw8V/exec",
   "baseUrl": "https://samoyedtopa1120-cmd.github.io/topa-store",
   "paymentMode": "aio",
@@ -17,6 +17,18 @@ window.STORE = {
       "name": "全家店到店",
       "type": "超商",
       "fee": 60
+    },
+    {
+      "name": "平信",
+      "type": "宅配",
+      "fee": 0,
+      "mailOnly": true
+    },
+    {
+      "name": "掛號",
+      "type": "宅配",
+      "fee": 28,
+      "mailOnly": true
     }
   ],
   "freeShippingOver": 0,
@@ -83,10 +95,89 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": true,
+          "delivery": "",
           "limit": 12
         }
       ],
       "thumbnail": "assets/opt/img__angel-devil-thumb.t160.jpg"
+    },
+    {
+      "id": "song-art-cards",
+      "title": "曲繪親簽明信片/拍立得",
+      "summary": "電子版與實體版，可 To 簽",
+      "images": [
+        "assets/opt/img__angel-devil-key.w1200.jpg"
+      ],
+      "image": "assets/opt/img__angel-devil-key.w1200.jpg",
+      "imageAlt": "曲繪親簽明信片/拍立得",
+      "description": "・電子版：NT$250／張，以 Email 寄送，不收運費\n・實體版：NT$350／張，單買可選平信（不另收費）、掛號（+NT$28）或超商店到店\n・和其他周邊一起購買時，實體版會跟周邊一起寄到超商",
+      "descriptionOpen": true,
+      "statusLabel": "通販中",
+      "highlight": false,
+      "opens": "",
+      "deadline": "",
+      "hidden": false,
+      "priceMin": 250,
+      "priceMax": 350,
+      "products": [
+        {
+          "sku": "CARD-POST-D",
+          "gid": "CARD-POST-D",
+          "name": "親簽明信片（電子版）",
+          "desc": "以 Email 寄送",
+          "price": 250,
+          "badge": "",
+          "image": "",
+          "soldOut": false,
+          "maxQty": 0,
+          "sign": "明信片",
+          "delivery": "digital",
+          "limit": 0
+        },
+        {
+          "sku": "CARD-POST-P",
+          "gid": "CARD-POST-P",
+          "name": "親簽明信片（實體版）",
+          "desc": "平信寄送，可改掛號或超商",
+          "price": 350,
+          "badge": "",
+          "image": "",
+          "soldOut": false,
+          "maxQty": 0,
+          "sign": "明信片",
+          "delivery": "mail",
+          "limit": 0
+        },
+        {
+          "sku": "CARD-POLA-D",
+          "gid": "CARD-POLA-D",
+          "name": "親簽拍立得（電子版）",
+          "desc": "以 Email 寄送",
+          "price": 250,
+          "badge": "",
+          "image": "",
+          "soldOut": false,
+          "maxQty": 0,
+          "sign": "拍立得",
+          "delivery": "digital",
+          "limit": 0
+        },
+        {
+          "sku": "CARD-POLA-P",
+          "gid": "CARD-POLA-P",
+          "name": "親簽拍立得（實體版）",
+          "desc": "平信寄送，可改掛號或超商",
+          "price": 350,
+          "badge": "",
+          "image": "",
+          "soldOut": false,
+          "maxQty": 0,
+          "sign": "拍立得",
+          "delivery": "mail",
+          "limit": 0
+        }
+      ],
+      "thumbnail": "assets/opt/img__angel-devil-key.t160.jpg"
     },
     {
       "id": "g7819462",
@@ -121,6 +212,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         },
         {
@@ -134,6 +226,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         },
         {
@@ -147,6 +240,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         }
       ],
@@ -182,6 +276,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": true,
+          "delivery": "",
           "limit": 0
         },
         {
@@ -195,6 +290,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": true,
+          "delivery": "",
           "limit": 0
         }
       ],
@@ -230,6 +326,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         },
         {
@@ -243,6 +340,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         },
         {
@@ -256,6 +354,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         }
       ],
@@ -291,6 +390,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         },
         {
@@ -304,6 +404,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         },
         {
@@ -317,6 +418,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         },
         {
@@ -330,6 +432,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         },
         {
@@ -343,6 +446,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         },
         {
@@ -356,6 +460,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         },
         {
@@ -369,6 +474,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         },
         {
@@ -382,6 +488,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         }
       ],
@@ -419,6 +526,7 @@ window.STORE = {
           "soldOut": true,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         },
         {
@@ -432,6 +540,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         },
         {
@@ -445,6 +554,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         },
         {
@@ -458,6 +568,7 @@ window.STORE = {
           "soldOut": true,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         }
       ],
@@ -496,6 +607,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         },
         {
@@ -509,6 +621,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         },
         {
@@ -522,6 +635,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         },
         {
@@ -535,6 +649,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         },
         {
@@ -548,6 +663,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         },
         {
@@ -561,6 +677,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         },
         {
@@ -574,6 +691,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         }
       ],
@@ -610,6 +728,7 @@ window.STORE = {
           "soldOut": false,
           "maxQty": 0,
           "sign": false,
+          "delivery": "",
           "limit": 0
         }
       ],

@@ -119,6 +119,38 @@ assert.equal(createOrder({ ...base, buyer: { nickname: '' }, items: [], donation
 assert.equal(createOrder({ ...base, buyer: { nickname: '小明' }, donation: 50 }).code, 'INVALID'); // 有買周邊仍要收件資料
 console.log('✓ donation (with items / donation only)');
 
+// 2b-2. 可郵寄的卡片：單買可用平信 / 掛號；混到一般周邊只能超商；只買電子版不用寄、要 Email
+{
+  const cat = clone(CATALOG);
+  cat.campaigns.store.shipping.push({ name: '平信', type: '宅配', fee: 0, mailOnly: true }, { name: '掛號', type: '宅配', fee: 28, mailOnly: true });
+  cat.campaigns.store.products.push({ sku: 'CARD-D', name: '電子版', price: 250, delivery: 'digital' }, { sku: 'CARD-P', name: '實體版', price: 350, delivery: 'mail' });
+  setCatalog(cat);
+  const P = { sku: 'CARD-P', qty: 1 }, D = { sku: 'CARD-D', qty: 1 }, N = { sku: 'ACRYLIC', qty: 1 };
+  const mail = (items, method, more = {}) => createOrder({ ...base, items, shipping: { method, address: '台北市信義區市府路 1 號', storeName: '鑫台北門市' }, ...more });
+  const withMail = { buyer: { ...base.buyer, email: 'a@example.com' } };
+  let m = mail([P], '平信');
+  assert.equal(m.amount, 350, JSON.stringify(m));
+  let w = row(m.orderNo);
+  assert.deepEqual([w['取貨方式'], w['運費'], w['收件地址'], w['門市名稱']], ['平信', 0, '台北市信義區市府路 1 號', '']);
+  m = mail([P], '掛號'); assert.equal(m.amount, 378);
+  assert.match(m.ecpay.params.ItemName, /#運費 NT\$28 x 1$/);
+  m = mail([P], '7-11店到店'); assert.equal(m.amount, 410);
+  w = row(m.orderNo); assert.deepEqual([w['門市名稱'], w['收件地址']], ['鑫台北門市', '']);
+  assert.equal(mail([P], '平信', { shipping: { method: '平信' } }).code, 'INVALID'); // 沒填地址
+  for (const method of ['平信', '掛號']) assert.equal(mail([P, N], method).code, 'INVALID'); // 混到一般周邊
+  assert.equal(mail([P, N], '全家店到店').amount, 350 + 650 + 60);
+  assert.equal(mail([P, D], '平信').code, 'INVALID'); // 有電子版但沒 Email
+  assert.equal(mail([P, D], '平信', withMail).amount, 600);
+  assert.equal(mail([N, D], '7-11店到店', withMail).amount, 960);
+  const dOnly = { items: [D], shipping: {} };
+  assert.equal(createOrder({ ...base, ...dOnly, buyer: { nickname: '小明' } }).code, 'INVALID');
+  m = createOrder({ ...base, ...dOnly, buyer: { nickname: '小明', email: 'a@example.com' } });
+  assert.equal(m.amount, 250, JSON.stringify(m));
+  assert.equal(status(m.orderNo, m.token).pickup, '電子版（Email 寄送）');
+  setCatalog(clone(CATALOG));
+  console.log('✓ letter / registered mail / digital-only orders');
+}
+
 // 2c. 限量：只有「已付款」會扣剩餘數量，取消 / 退款會加回來
 {
   const cat = clone(CATALOG);

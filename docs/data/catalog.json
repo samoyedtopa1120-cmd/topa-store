@@ -21,6 +21,18 @@
           "name": "全家店到店",
           "type": "超商",
           "fee": 60
+        },
+        {
+          "name": "平信",
+          "type": "宅配",
+          "fee": 0,
+          "mailOnly": true
+        },
+        {
+          "name": "掛號",
+          "type": "宅配",
+          "fee": 28,
+          "mailOnly": true
         }
       ],
       "products": [
@@ -30,6 +42,34 @@
           "price": 1224,
           "group": "天使與惡魔的平安夜",
           "limit": 12
+        },
+        {
+          "sku": "CARD-POST-D",
+          "name": "親簽明信片（電子版）",
+          "price": 250,
+          "group": "曲繪親簽明信片/拍立得",
+          "delivery": "digital"
+        },
+        {
+          "sku": "CARD-POST-P",
+          "name": "親簽明信片（實體版）",
+          "price": 350,
+          "group": "曲繪親簽明信片/拍立得",
+          "delivery": "mail"
+        },
+        {
+          "sku": "CARD-POLA-D",
+          "name": "親簽拍立得（電子版）",
+          "price": 250,
+          "group": "曲繪親簽明信片/拍立得",
+          "delivery": "digital"
+        },
+        {
+          "sku": "CARD-POLA-P",
+          "name": "親簽拍立得（實體版）",
+          "price": 350,
+          "group": "曲繪親簽明信片/拍立得",
+          "delivery": "mail"
         },
         {
           "sku": "BDAY-SET",
@@ -221,6 +261,18 @@
           "name": "全家店到店",
           "type": "超商",
           "fee": 60
+        },
+        {
+          "name": "平信",
+          "type": "宅配",
+          "fee": 0,
+          "mailOnly": true
+        },
+        {
+          "name": "掛號",
+          "type": "宅配",
+          "fee": 28,
+          "mailOnly": true
         }
       ],
       "products": [

@@ -40,6 +40,7 @@ if (!Array.isArray(S.shipping) || !S.shipping.length) fail('store.shipping 至�
 for (const m of S.shipping || []) {
   if (!m.name) fail('取貨方式缺少 name');
   if (!SHIP_TYPES.includes(m.type)) fail(`取貨方式「${m.name}」的 type 必須是 ${SHIP_TYPES.join(' / ')}`);
+  if (m.mailOnly && m.type !== '宅配') fail(`取貨方式「${m.name}」設了 mailOnly，type 必須是 宅配（要填收件地址）`);
   if (!(Number(m.fee) >= 0)) fail(`取貨方式「${m.name}」的 fee 必須是 0 以上的數字`);
 }
 
@@ -70,6 +71,7 @@ for (const c of config.collections || []) {
     const sku = o.sku || 'G' + v.gid;
     if (!/^[A-Za-z0-9_-]{1,40}$/.test(sku)) fail(`商品代碼「${sku}」只能用英數字、- 或 _`);
     if (o.limit != null && !(Number.isInteger(o.limit) && o.limit > 0)) fail(`${title}「${o.name || v.name}」的 limit 必須是正整數`);
+    if (o.delivery != null && !['mail', 'digital'].includes(o.delivery)) fail(`${title}「${o.name || v.name}」的 delivery 只能是 mail 或 digital`);
     if (skus.has(sku)) fail(`商品代碼 ${sku} 重複（${skus.get(sku)}、${title}）`);
     skus.set(sku, title);
     const price = o.price != null ? Number(o.price) : Number(v.price);
@@ -84,7 +86,8 @@ for (const c of config.collections || []) {
       image: o.image || v.imageLocal || '',
       soldOut: o.soldOut != null ? !!o.soldOut : !!(S.soldOutWhenMyacgEmpty && v.stock != null && Number(v.stock) === 0),
       maxQty: Number(o.maxQty) || 0,
-      sign: !!o.sign, // 詢問要不要 To 簽
+      sign: typeof o.sign === 'string' ? o.sign : !!o.sign, // 詢問要不要 To 簽；填文字就用來取代題目裡的「明信片」
+      delivery: o.delivery || '', // mail = 單買時可用平信 / 掛號；digital = 電子版，不用寄
       limit: Number(o.limit) || 0 // 限量總數，0 = 不限；剩餘數量由後端依「已付款」訂單計算
     });
   }
@@ -142,9 +145,9 @@ const payment = {
   cvsExpireMinutes: Number(S.cvsExpireMinutes) || 1440,
   ignorePayment: S.ignorePayment == null ? 'BARCODE' : String(S.ignorePayment),
   freeShippingOver: Number(S.freeShippingOver) || 0,
-  shipping: S.shipping.map((m) => ({ name: m.name, type: m.type, fee: Number(m.fee) }))
+  shipping: S.shipping.map((m) => ({ name: m.name, type: m.type, fee: Number(m.fee), ...(m.mailOnly ? { mailOnly: true } : {}) }))
 };
-const lean = (products, group) => products.map((p) => ({ sku: p.sku, name: p.name, price: p.price, group, ...(p.limit ? { limit: p.limit } : {}) }));
+const lean = (products, group) => products.map((p) => ({ sku: p.sku, name: p.name, price: p.price, group, ...(p.limit ? { limit: p.limit } : {}), ...(p.delivery ? { delivery: p.delivery } : {}) }));
 
 const catalog = {
   version: 1,

@@ -137,12 +137,13 @@
     const st = signOf(p.sku);
     const el = document.createElement('div');
     el.className = 'sign';
-    el.innerHTML = '<p class="sign-q">明信片要 To 簽嗎？</p>' +
+    el.innerHTML = '<p class="sign-q"></p>' +
       '<div class="chips"><label class="chip"><input type="radio" value="0"><span>不用</span></label>' +
       '<label class="chip"><input type="radio" value="1"><span>要 To 簽</span></label></div>' +
       '<div class="sign-slide"><div class="field"><label>To 簽要寫的名字<span class="req" aria-hidden="true">*</span></label>' +
       '<input type="text" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="例：小明">' +
       '<span class="sub">買多組要寫不同名字的話，用「、」分開</span><span class="err">請填寫 To 簽的名字</span></div></div>';
+    el.querySelector('.sign-q').textContent = `${typeof p.sign === 'string' ? p.sign : '明信片'}要 To 簽嗎？`;
     const input = el.querySelector('input[type="text"]');
     const label = el.querySelector('.field label');
     input.id = 'sign-' + p.sku;
@@ -360,27 +361,39 @@
   // ---------- 運送方式 ----------
   const shipping = S.shipping;
   const freeOver = Number(S.freeShippingOver) || 0;
-  let donateOnly = false; // 沒買周邊、只有抖內：不用寄送，收起取貨欄位
+  // 目前購物車的寄送情況：
+  //   normal  有一般周邊（或還沒選）：只能超商
+  //   mail    只有可郵寄的卡片（可混電子版）：多了平信 / 掛號
+  //   digital 只有電子版、donate 只有抖內：不用寄送，收起取貨欄位
+  let shipMode = 'normal';
+  let hasDigital = false; // 有電子版就一定要填 Email
+  const noShip = () => shipMode === 'digital' || shipMode === 'donate';
+  const canUse = (m) => shipMode === 'mail' || !m.mailOnly;
+  // 兩種情況各自記住選擇，切換時不會互相蓋掉；只買卡片時預設平信
+  const picked = {
+    normal: (shipping.find((m) => !m.mailOnly) || {}).name,
+    mail: (shipping.find((m) => m.mailOnly) || shipping[0] || {}).name
+  };
+  const pickKey = () => (shipMode === 'mail' ? 'mail' : 'normal');
   function currentMethod() {
-    const checked = document.querySelector('input[name="pickup"]:checked');
-    return shipping.find((m) => checked && m.name === checked.value) || shipping[0] || null;
+    return shipping.find((m) => canUse(m) && m.name === picked[pickKey()]) || shipping.find(canUse) || null;
   }
   (function renderShipping() {
     const box = $('pickup');
-    shipping.forEach((m, i) => {
+    [...shipping].sort((a, b) => !!b.mailOnly - !!a.mailOnly).forEach((m) => {
       const label = document.createElement('label');
       label.className = 'chip';
       label.innerHTML = '<input type="radio" name="pickup" required><span><b></b><small></small></span>';
       const input = label.querySelector('input');
       input.value = m.name;
-      input.checked = i === 0;
       label.querySelector('b').textContent = m.name;
       label.querySelector('small').textContent = m.fee ? '運費 ' + money(m.fee) : '免運費';
-      input.addEventListener('change', () => { applyShipType(); refresh(); });
+      input.addEventListener('change', () => { picked[pickKey()] = m.name; applyShipType(); refresh(); });
       box.appendChild(label);
     });
-    const fees = [...new Set(shipping.map((m) => m.fee))];
-    const allCvs = shipping.every((m) => m.type === TYPE.CVS);
+    const usual = shipping.filter((m) => !m.mailOnly);
+    const fees = [...new Set(usual.map((m) => m.fee))];
+    const allCvs = usual.every((m) => m.type === TYPE.CVS);
     let hint = allCvs ? '一律超商店到店，' : '';
     hint += fees.length === 1 ? (fees[0] ? '運費 ' + money(fees[0]) : '免運費') : '運費依取貨方式計算';
     hint += '，整筆訂單只收一次';
@@ -393,29 +406,42 @@
     const type = m ? m.type : TYPE.CVS;
     document.querySelectorAll('[data-ship]').forEach((el) => {
       const want = el.dataset.ship;
-      el.hidden = donateOnly || (want === 'contact' ? type === TYPE.NONE : want !== type);
+      el.hidden = noShip() || (want === 'contact' ? type === TYPE.NONE : want !== type);
     });
-    $('pickup-field').hidden = donateOnly;
-    $('items-req').hidden = donateOnly;
-    $('ship-title').textContent = donateOnly ? '聯絡方式' : '取貨資訊';
-    $('ship-hint').textContent = donateOnly ? '只抖內不用寄送，不需要填收件資料' : $('ship-hint').dataset.text;
+    document.querySelectorAll('input[name="pickup"]').forEach((input) => {
+      input.checked = !!m && input.value === m.name;
+      input.closest('.chip').hidden = !canUse(shipping.find((x) => x.name === input.value));
+    });
+    $('pickup-field').hidden = noShip();
+    $('items-req').hidden = shipMode === 'donate';
+    $('ship-title').textContent = noShip() ? '聯絡方式' : shipMode === 'mail' ? '寄送資訊' : '取貨資訊';
+    $('ship-hint').textContent = {
+      donate: '只抖內不用寄送，不需要填收件資料',
+      digital: '電子版會寄到你的 Email，不收運費',
+      mail: '單買明信片／拍立得可以選平信或掛號，運費整筆訂單只收一次'
+    }[shipMode] || $('ship-hint').dataset.text;
+    $('name-opt').textContent = type === TYPE.CVS ? '請填本名，取貨時需核對證件' : '請填本名';
+    $('email-req').hidden = !hasDigital;
+    $('email-opt').textContent = hasDigital ? '電子版會寄到這裡' : '選填，方便聯絡出貨問題';
+    if (!hasDigital && !$('email').value.trim()) $('email').closest('.field').classList.remove('invalid');
   }
-  /** 切換「只抖內」：取貨欄位在抖內欄上方，收合時補回捲動位置，畫面才不會跳走 */
-  function setDonateOnly(on) {
-    if (on === donateOnly) return;
-    donateOnly = on;
+  /** 切換寄送情況：取貨欄位在抖內欄上方，收合時補回捲動位置，畫面才不會跳走 */
+  function setShipMode(mode, digital) {
+    if (mode === shipMode && digital === hasDigital) return;
+    shipMode = mode;
+    hasDigital = digital;
     const root = document.documentElement;
     const top = () => $('donation').getBoundingClientRect().top;
     const before = top();
     root.style.overflowAnchor = 'none';
     applyShipType();
-    if (on) $('items-err').hidden = true;
+    if (mode === 'donate') $('items-err').hidden = true;
     if (before > 0 && before < window.innerHeight) window.scrollBy({ top: top() - before, behavior: 'instant' });
     requestAnimationFrame(() => { root.style.overflowAnchor = ''; });
   }
   const shippingFee = (subtotal) => {
     const m = currentMethod();
-    if (!m) return 0;
+    if (!m || noShip()) return 0;
     return freeOver && subtotal >= freeOver ? 0 : Number(m.fee) || 0;
   };
 
@@ -567,13 +593,19 @@
       subtotal += bySku[sku].p.price * qty[sku];
       count += qty[sku];
     });
-    applyRound(count ? subtotal + shippingFee(subtotal) : 0);
-    setDonateOnly(!count && donation() > 0);
+    const kinds = Object.keys(qty).filter((sku) => qty[sku] > 0 && bySku[sku]).map((sku) => bySku[sku].p.delivery || '');
+    if (count) {
+      setShipMode(kinds.includes('') ? 'normal' : kinds.includes('mail') ? 'mail' : 'digital', kinds.includes('digital'));
+      applyRound(subtotal + shippingFee(subtotal)); // 先定運費，湊整數才會算對
+    } else {
+      applyRound(0);
+      setShipMode(donation() > 0 ? 'donate' : 'normal', false);
+    }
     const fee = shippingFee(subtotal);
     $('total').textContent = money(count ? subtotal + fee + donation() : donation());
     $('breakdown').textContent = count
       ? `${count} 件商品 ${money(subtotal)} ＋ ${fee ? '運費 ' + money(fee) : '免運'}${donation() ? ' ＋ 抖內 ' + money(donation()) : ''}`
-      : donateOnly ? '自由抖內，不收運費' : '尚未選擇商品';
+      : shipMode === 'donate' ? '自由抖內，不收運費' : '尚未選擇商品';
     return count;
   }
   refresh();
@@ -633,7 +665,7 @@
     storeName: (v) => v.length > 0,
     storeId: (v) => !v || /^\d{4,8}$/.test(v),
     address: (v) => v.length > 4,
-    email: (v) => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
+    email: (v) => (!v && !hasDigital) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
   };
   const visible = (el) => !el.closest('[hidden]');
   function check(id) {
@@ -667,7 +699,7 @@
     const noName = Object.keys(qty).map((sku) => bySku[sku]).find((x) => x && signMissing(x.p));
     if (noName) { openSheet(noName.c); flagMissingSign(noName.c); return; }
 
-    const hasItems = refresh() > 0 || donateOnly; // 先更新，才知道哪些欄位要檢查
+    const hasItems = refresh() > 0 || shipMode === 'donate'; // 先更新，才知道哪些欄位要檢查
     const firstBad = Object.keys(rules).filter((id) => !check(id))[0];
     const badQ = questions.map((_, i) => i).filter((i) => !checkQuestion(i))[0];
     $('items-err').hidden = hasItems;

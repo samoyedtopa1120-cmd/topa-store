@@ -109,6 +109,8 @@
         showDonate(o);
       } else if (kind === 'paid' && o.donationOnly) {
         showCard('paid', '✓', '付款完成，謝謝你的抖內！', '多帕收到你的支持了。');
+      } else if (kind === 'paid' && /^電子版/.test(o.pickup)) {
+        showCard('paid', '✓', '付款完成，謝謝支持！', '多帕收到你的訂單了，電子版完成後會寄到你填的 Email。');
       } else if (kind === 'paid') {
         showCard('paid', '✓', '付款完成，謝謝支持！', '多帕收到你的訂單了，出貨後會依你選的取貨方式寄送。');
       } else if (kind === 'failed') {
@@ -124,7 +126,7 @@
       $('d-status').textContent = o.status;
       $('d-created').textContent = o.createdAt;
       $('d-items').textContent = o.items;
-      $('d-amount').textContent = o.donationOnly ? T.formatNT(o.amount) : `${T.formatNT(o.amount)}（含運費 ${T.formatNT(o.shippingFee)}${o.donation ? '、抖內 ' + T.formatNT(o.donation) : ''}）`;
+      $('d-amount').textContent = o.donationOnly || (!o.shippingFee && !o.donation) ? T.formatNT(o.amount) : `${T.formatNT(o.amount)}（含${[o.shippingFee && '運費 ' + T.formatNT(o.shippingFee), o.donation && '抖內 ' + T.formatNT(o.donation)].filter(Boolean).join('、')}）`;
       $('d-pickup').textContent = o.pickup;
       $('d-paytype').textContent = o.paymentType || '—';
       $('payinfo').hidden = !(kind === 'pending' && o.paymentInfo);

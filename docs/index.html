@@ -78,7 +78,7 @@
         </div>
         <div data-ship="contact">
           <div class="field">
-            <label for="name">收件人姓名<span class="req" aria-hidden="true">*</span><span class="opt">請填本名，取貨時需核對證件</span></label>
+            <label for="name">收件人姓名<span class="req" aria-hidden="true">*</span><span class="opt" id="name-opt">請填本名，取貨時需核對證件</span></label>
             <input id="name" name="name" type="text" maxlength="30" autocomplete="name" required>
             <span class="err">請填寫收件人本名</span>
           </div>
@@ -106,9 +106,9 @@
           <span class="err">請填寫收件地址</span>
         </div>
         <div class="field">
-          <label for="email">Email<span class="opt">選填，方便聯絡出貨問題</span></label>
+          <label for="email">Email<span class="req" id="email-req" aria-hidden="true" hidden>*</span><span class="opt" id="email-opt">選填，方便聯絡出貨問題</span></label>
           <input id="email" name="email" type="email" maxlength="100" autocomplete="email" placeholder="例：topa@example.com">
-          <span class="err">Email 格式不正確，例：topa@example.com</span>
+          <span class="err">請填寫正確的 Email，例：topa@example.com</span>
         </div>
       </section>
 

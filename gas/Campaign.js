@@ -75,13 +75,14 @@ function normalizeCampaign_(id, r) {
       return {
         name: String(m.name).trim(),
         type: types.indexOf(m.type) >= 0 ? m.type : SHIP_TYPE.CVS,
-        fee: Math.max(0, Number(m.fee) || 0)
+        fee: Math.max(0, Number(m.fee) || 0),
+        mailOnly: !!m.mailOnly // 只有整單都是可郵寄的卡片（delivery: mail / digital）才能選
       };
     }),
     products: (r.products || []).filter(function (p) {
       return p && p.sku && p.name && Number(p.price) >= 0;
     }).map(function (p) {
-      return { sku: String(p.sku), name: String(p.name), group: String(p.group || ''), price: Number(p.price), limit: Math.max(0, Number(p.limit) || 0) };
+      return { sku: String(p.sku), name: String(p.name), group: String(p.group || ''), price: Number(p.price), limit: Math.max(0, Number(p.limit) || 0), delivery: String(p.delivery || '') };
     })
   };
 }
