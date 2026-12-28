@@ -207,3 +207,4 @@ footer a, #copy-left { color: var(--accent); font-weight: 700; text-decoration: 
 .songs .field { margin: 0; }
 .songs .field + .field { margin-top: 12px; }
 .songs select { text-overflow: ellipsis; }
+.song-pic { display: block; width: 100%; max-width: 320px; aspect-ratio: 16 / 9; object-fit: cover; margin: 0 auto 8px; border-radius: 12px; background: var(--accent-soft); }

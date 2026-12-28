@@ -178,6 +178,21 @@
   const songsPicked = (sku) => Array.from({ length: qty[sku] || 0 }, (_, i) => songAt(sku, i));
   const songMissing = (p) => p.song && songsPicked(p.sku).some((x) => !x);
   let songList = null; // null = 讀取中，[] = 讀取失敗
+  const songIds = {}; // 歌名 → YouTube 影片編號，用來顯示縮圖
+  const ytImg = (id, size) => `https://i.ytimg.com/vi/${id}/${size}.jpg`;
+  /** 封面固定用最新的 Cover：圖片載入成功才換上，失敗就維持原本的圖 */
+  function useCover(id) {
+    const cover = ytImg(id, 'maxresdefault');
+    const targets = collections.filter((c) => c.coverFromSongs && c.images[0] !== cover);
+    if (!targets.length) return;
+    const im = new Image();
+    im.onload = () => {
+      targets.forEach((c) => { c.images = [cover]; c.image = cover; c.thumbnail = ytImg(id, 'mqdefault'); });
+      renderCollections();
+      if (sheet.open && targets.includes(current)) renderGallery(current);
+    };
+    im.src = cover;
+  }
   // 「【歌ってみた】歌名 / 原唱 | covered by …」→「歌名 / 原唱」
   const songName = (t) => String(t || '').replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/^\s*【[^】]*】\s*/, '')
     .replace(/\s*[|｜]?\s*covered by.*$/i, '').replace(/\s*\/\s*/g, ' / ').trim();
@@ -185,7 +200,14 @@
     let list = [];
     try {
       const res = await fetch(S.songsUrl, { cache: 'no-cache', signal: AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined });
-      if (res.ok) list = [...new Set((await res.json()).filter((v) => v && v.category === 'cover').map((v) => songName(v.title)).filter(Boolean))];
+      if (res.ok) {
+        const covers = (await res.json()).filter((v) => v && v.category === 'cover' && songName(v.title))
+          .sort((a, b) => String(b.published).localeCompare(String(a.published))); // 新的在前
+        const okId = (v) => /^[\w-]{11}$/.test(v.id);
+        covers.filter(okId).forEach((v) => { songIds[songName(v.title)] = v.id; });
+        list = [...new Set(covers.map((v) => songName(v.title)))];
+        if (covers.length && okId(covers[0])) useCover(covers[0].id);
+      }
     } catch (err) { /* 當作讀取失敗 */ }
     if (!list.length && songList && songList.length) return; // 這次讀不到就沿用已經有的歌單
     if (JSON.stringify(list) === JSON.stringify(songList)) return;
@@ -218,11 +240,24 @@
         }
         input.value = now;
         input.disabled = off || !songList;
+        // 選好的歌曲縮圖，顯示在選單上方
+        const pic = document.createElement('img');
+        pic.className = 'song-pic';
+        pic.alt = '';
+        pic.onerror = () => { pic.hidden = true; };
+        const showPic = () => {
+          const id = songIds[input.value];
+          pic.hidden = !id;
+          if (id) pic.src = ytImg(id, 'mqdefault'); else pic.removeAttribute('src');
+        };
+        showPic();
         input.addEventListener(typed ? 'input' : 'change', () => {
           songsOf(p.sku)[i] = input.value;
+          showPic();
           if (input.value.trim()) field.classList.remove('invalid');
         });
         field.insertBefore(input, field.querySelector('.err'));
+        field.insertBefore(pic, input);
         el.appendChild(field);
       }
       [...el.children].forEach((f, i) => {

@@ -109,6 +109,7 @@ for (const c of config.collections || []) {
     descriptionOpen: !!c.descriptionOpen,
     statusLabel: c.statusLabel || '',
     highlight: !!c.highlight,
+    coverFromSongs: !!c.coverFromSongs, // 封面與縮圖改用歌單裡最新的 Cover（讀不到才用 images）
     opens: c.opens || '',
     deadline: c.deadline || '',
     hidden: !!c.hidden,
