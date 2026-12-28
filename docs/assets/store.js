@@ -211,7 +211,7 @@
       const res = await fetch(S.songsUrl, { cache: 'no-cache', signal: AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined });
       if (res.ok) {
         const seen = new Set();
-        list = (await res.json()).filter((v) => v && v.category === 'cover' && songName(v.title))
+        list = (await res.json()).filter((v) => v && (v.category === 'cover' || (v.options || []).length) && songName(v.title)) // 原創曲要有差分才列
           .sort((a, b) => String(b.published).localeCompare(String(a.published))) // 新的在前
           .map((v) => {
             const name = songName(v.title);

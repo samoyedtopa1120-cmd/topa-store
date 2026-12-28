@@ -103,7 +103,7 @@ site/store.json（手動設定）───────────┤
 - `sign`：`true` 時在規格下方詢問「明信片要 To 簽嗎？」，選「要」會滑出名字欄（必填）。結果寫在訂單的「自訂欄位」，例如 `【天使與惡魔的平安夜】To簽：小明` 或 `…To簽：不用`。想換掉題目裡的「明信片」就填文字，例如 `"sign": "拍立得"`。
 - `song`：每張都要從下拉選單選一首 Cover 歌曲（買 2 張就有 2 個選單），選好後上方顯示縮圖，結果寫在「自訂欄位」。填 `true` 列出全部；填 `"明信片"` / `"拍立得"` 只列歌單裡同一種 `type` 的差分。
   - 歌單網址是 `store.songsUrl`，每次打開商店和點開卡片都會重新讀取；讀不到時改成讓客人自己填歌名。
-  - 目前用自己維護的 `data/covers.json`（圖片在 `docs/assets/covers/`）。每首歌的欄位和首頁的 `videos.json` 相同：`id`、`title`、`published`（新的排前面）、`thumbnail`（Banner 圖）、`category`（只列 `cover`），另外多一個可省略的 `options` 放差分：`code` 編號、`name` 說明、`type` 種類、`thumbnail` 專屬圖片（可省略，省略時顯示這首歌的整張樣張；目前都不填，圖片維持原樣不裁切）。選單顯示「編號 說明｜歌名」。
+  - 目前用自己維護的 `data/covers.json`（圖片在 `docs/assets/covers/`）。每首歌的欄位和首頁的 `videos.json` 相同：`id`、`title`、`published`（新的排前面）、`thumbnail`（Banner 圖）、`category`（只列 `cover`；原創曲 `original` 要有 `options` 才會列出），另外多一個可省略的 `options` 放差分：`code` 編號、`name` 說明、`type` 種類、`thumbnail` 專屬圖片（可省略，省略時顯示這首歌的整張樣張；目前都不填，圖片維持原樣不裁切）。選單顯示「編號 說明｜歌名」。
   - **切換回 YouTube 同步**：把 `songsUrl` 改成 `https://samoyedtopa1120-cmd.github.io/topa-homepage/data/videos.json` 再執行 `npm run build` 即可，其他都不用改。
 - `coverFromSongs`：寫在周邊上，`true` 時 Banner 自動放歌單裡每首歌的圖（新的在前，可左右滑動），圓形縮圖每次開頁面隨機選一張；`images` 只在讀不到時使用。
 - `delivery`：寄送方式，寫在 `products`（或 `variants`）的規格裡，省略 = 一般周邊，只能超商取貨。
