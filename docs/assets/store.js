@@ -260,10 +260,19 @@
         const pic = document.createElement('img');
         pic.className = 'song-pic';
         pic.alt = '';
-        pic.onerror = () => { pic.hidden = true; };
+        pic.tabIndex = 0;
+        pic.setAttribute('role', 'button');
+        pic.setAttribute('aria-label', '放大圖片');
+        pic.addEventListener('click', (e) => openZoom(pic, e));
+        pic.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openZoom(pic); } });
+        const tip = document.createElement('span');
+        tip.className = 'sub pic-tip';
+        tip.textContent = '點圖片可以放大';
+        pic.onerror = () => { pic.hidden = true; tip.hidden = true; };
         const showPic = () => {
           const hit = choicesOf(p).find((x) => x.label === input.value);
           pic.hidden = !(hit && hit.pic);
+          tip.hidden = pic.hidden;
           if (hit && hit.pic) pic.src = hit.pic; else pic.removeAttribute('src');
         };
         showPic();
@@ -274,6 +283,7 @@
         });
         field.insertBefore(input, field.querySelector('.err'));
         field.insertBefore(pic, input);
+        field.insertBefore(tip, input);
         el.appendChild(field);
       }
       [...el.children].forEach((f, i) => {
@@ -295,6 +305,47 @@
     input.focus({ preventScroll: true });
     return true;
   }
+
+  // ---------- 點圖片放大 ----------
+  // 手機直向時圖片本來就是滿版寬，所以直接放大並停在點的位置，滑動就能看其他地方；再點一下切換整張 / 放大
+  const zoom = $('zoom');
+  const zoomImg = $('zoom-img');
+  let zoomed = false;
+  function setZoom(on, fx, fy) {
+    const box = $('zoom-scroll');
+    const ratio = (zoomImg.naturalWidth || 16) / (zoomImg.naturalHeight || 9);
+    const fit = Math.min(box.clientWidth, box.clientHeight * ratio);
+    zoomed = on;
+    zoomImg.style.width = Math.round(on ? (fit < 700 ? fit * 3 : Math.max(fit * 1.5, Math.min(zoomImg.naturalWidth, fit * 3))) : fit) + 'px';
+    zoomImg.classList.toggle('is-in', on);
+    $('zoom-tip').textContent = on ? (window.matchMedia('(pointer: fine)').matches ? '滾動移動，點一下看整張' : '滑動移動，點一下看整張') : '點一下放大';
+    box.scrollLeft = zoomImg.offsetWidth * fx - box.clientWidth / 2;
+    box.scrollTop = zoomImg.offsetHeight * fy - box.clientHeight / 2;
+  }
+  /** e 有座標時，放大後停在點的位置；用鍵盤開啟就停在中間 */
+  function openZoom(img, e) {
+    if (!img || !img.src || !img.naturalWidth) return;
+    const r = img.getBoundingClientRect();
+    // 圖片在框裡可能留白（object-fit: contain），換算成圖片本身的比例位置
+    const k = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight);
+    const at = (p, start, size, natural) => Math.min(1, Math.max(0, (p - start - (size - natural * k) / 2) / (natural * k)));
+    const hit = e && (e.clientX || e.clientY);
+    const fx = hit ? at(e.clientX, r.left, r.width, img.naturalWidth) : .5;
+    const fy = hit ? at(e.clientY, r.top, r.height, img.naturalHeight) : .5;
+    zoomImg.src = img.src;
+    zoomImg.alt = img.alt;
+    if (zoom.showModal) zoom.showModal(); else zoom.setAttribute('open', '');
+    const start = () => setZoom(window.innerWidth < 700, fx, fy); // 電腦螢幕夠大，先顯示整張
+    if (zoomImg.complete && zoomImg.naturalWidth) start(); else zoomImg.onload = start;
+  }
+  const closeZoom = () => { if (zoom.close) zoom.close(); else zoom.removeAttribute('open'); };
+  $('zoom-close').addEventListener('click', closeZoom);
+  $('zoom-scroll').addEventListener('click', (e) => {
+    if (e.target !== zoomImg) return closeZoom(); // 點圖片以外的地方就關閉
+    const r = zoomImg.getBoundingClientRect();
+    setZoom(!zoomed, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+  });
+  window.addEventListener('resize', () => { if (zoom.open) setZoom(zoomed, .5, .5); });
 
   // ---------- 規格視窗 ----------
   const sheet = $('sheet');
@@ -375,6 +426,7 @@
 
   // 滑鼠拖曳換圖（手機本來就能用手指滑）：拖超過 1/6 寬或甩得夠快就換下一張
   let drag = null;
+  let draggedAt = 0;
   track.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'mouse' || e.button !== 0 || track.children.length < 2) return;
     drag = { x: e.clientX, left: track.scrollLeft, start: slideIndex(), t: Date.now(), moved: false };
@@ -396,10 +448,16 @@
     track.classList.remove('dragging');
     if (track.hasPointerCapture(e.pointerId)) track.releasePointerCapture(e.pointerId);
     const moved = drag.moved;
+    if (moved) draggedAt = Date.now();
     drag = null;
     track.scrollTo({ left: target * track.clientWidth, behavior: calm ? 'auto' : 'smooth' });
     if (moved) track.addEventListener('click', (ev) => ev.stopPropagation(), { capture: true, once: true });
   };
+  // 點 Banner 放大目前這張（滑鼠拖曳換圖後的那一下不算）
+  track.addEventListener('click', (e) => {
+    if (Date.now() - draggedAt > 300) openZoom(track.querySelectorAll('img')[slideIndex()], e);
+  });
+  $('gallery-zoom').addEventListener('click', () => openZoom(track.querySelectorAll('img')[slideIndex()]));
   track.addEventListener('pointerup', endDrag);
   track.addEventListener('pointercancel', endDrag);
   $('gallery-prev').addEventListener('click', () => goTo(slideIndex() - 1));

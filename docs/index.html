@@ -176,6 +176,7 @@
         <div class="gallery-track" id="gallery-track"></div>
         <button type="button" class="gallery-nav prev" id="gallery-prev" aria-label="上一張">‹</button>
         <button type="button" class="gallery-nav next" id="gallery-next" aria-label="下一張">›</button>
+        <button type="button" class="gallery-zoom" id="gallery-zoom" aria-label="放大圖片"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5"/></svg></button>
         <div class="gallery-dots" id="gallery-dots"></div>
       </div>
       <div class="sheet-body">
@@ -191,6 +192,13 @@
         <button type="button" class="btn" id="sheet-done">完成</button>
       </div>
     </div>
+  </dialog>
+
+  <!-- 點圖片放大 -->
+  <dialog id="zoom" class="zoom" aria-label="放大圖片">
+    <div class="zoom-scroll" id="zoom-scroll"><img id="zoom-img" alt=""></div>
+    <button type="button" class="zoom-close" id="zoom-close" aria-label="關閉">×</button>
+    <p class="zoom-tip" id="zoom-tip"></p>
   </dialog>
 
   <script src="data/store.js"></script>

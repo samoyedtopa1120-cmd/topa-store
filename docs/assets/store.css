@@ -210,3 +210,16 @@ footer a, #copy-left { color: var(--accent); font-weight: 700; text-decoration: 
 .songs img.song-pic { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; margin: 0 0 8px; border-radius: 12px; background: var(--accent-soft); }
 /* Banner 裡的 Cover 圖：還沒載入時先保留 16:9 的位置 */
 .gallery-slide img.is-cover { width: 100%; aspect-ratio: 16 / 9; }
+
+/* ---------- 點圖片放大 ---------- */
+.gallery-slide img { cursor: zoom-in; }
+.songs img.song-pic { cursor: zoom-in; }
+.pic-tip { margin: -2px 0 8px; text-align: center; }
+.gallery-zoom { position: absolute; right: 14px; bottom: 28px; width: 36px; height: 36px; padding: 8px; border: 0; border-radius: 50%; background: #ffffffd9; color: var(--accent-deep); cursor: pointer; box-shadow: 0 2px 8px #0002; }
+.gallery-zoom svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.zoom { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0d1b28f2; overflow: hidden; }
+.zoom-scroll { display: flex; width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.zoom-scroll img { flex: none; max-width: none; display: block; margin: auto; height: auto; cursor: zoom-in; }
+.zoom-scroll img.is-in { cursor: zoom-out; }
+.zoom-close { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #1d2f3f; font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 2px 10px #0006; }
+.zoom-tip { position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; padding: 6px 14px; border-radius: 999px; background: #000a; color: #fff; font-size: 14px; white-space: nowrap; pointer-events: none; }
